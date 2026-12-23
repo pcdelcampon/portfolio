@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FactoClass | Portfolio</title>
     <link rel="icon" type="image/png" href="../assets/img/PCDCN8bits.png?v=2">
     <link rel="shortcut icon" href="../assets/img/PCDCN8bits.png?v=2">
@@ -42,10 +42,9 @@
         class="fixed top-0 left-0 right-0 w-full z-50 glass-panel nav-surface h-16 flex items-center backdrop-blur-md border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 w-full flex items-center justify-between">
             <a href="../index.html#projects"
-                class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-sm font-semibold"
-                data-i18n="project_back">
+                class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-sm font-semibold">
                 <i class="fa-solid fa-arrow-left"></i>
-                <span><< Back to portfolio</span>
+                <span data-i18n="project_back">Back to portfolio</span>
             </a>
             <div class="lang-switch flex items-center gap-2 text-sm px-2 py-1 rounded-full border shadow-sm">
                 <button id="btn-es" class="lang-btn flex items-center px-2 py-1 rounded-full shadow-sm transition-all hover:scale-105 hover:ring-2 hover:ring-cyan-400/60">
@@ -56,7 +55,7 @@
                     <img src="https://flagcdn.com/w40/gb.png" alt="English" title="English"
                         class="w-6 h-6 rounded-full">
                 </button>
-                <button id="theme-toggle"
+                <button id="theme-toggle" aria-label="Toggle Dark Mode"
                     class="lang-btn theme-btn flex items-center justify-center w-9 h-9 rounded-full shadow-sm transition-all hover:scale-105 hover:ring-2 hover:ring-cyan-400/60">
                     <i class="fa-solid fa-moon"></i>
                 </button>
@@ -99,7 +98,7 @@
                     <span class="tag-badge">Applied Statistics</span>
                 </div>
 
-                <div data-lang="es" class="flex flex-wrap gap-2 text-xs font-mono text-brand-100 hidden">
+                <div data-lang="es" class="project-tags flex flex-wrap gap-2 text-xs font-mono text-brand-100 hidden">
                     <span class="tag-badge">Estadística</span>
                     <span class="tag-badge">DataScience</span>
                     <span class="tag-badge">Análisis Multivariado</span>
@@ -109,13 +108,13 @@
                 </div>
 
                 <div class="flex flex-wrap gap-3">
-                    <a href="https://cran.r-project.org/web/packages/FactoClass/index.html" target="_blank" rel="noreferrer"
-                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-600 text-slate-200 hover:border-brand-500 hover:text-brand-400 transition-colors">
-                        <i class="fa-solid fa-book"></i> CRAN reference
+                    <a href="https://cran.r-project.org/web/packages/FactoClass/index.html" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-600 text-slate-200 hover:border-brand-500 hover:text-brand-500 transition-colors">
+                        <i class="fa-solid fa-book"></i> <span data-i18n="btn_cran_ref">CRAN reference</span>
                     </a>
-                    <a href="https://www.redalyc.org/pdf/899/89930206.pdf" target="_blank" rel="noreferrer"
-                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-600 text-slate-200 hover:border-brand-500 hover:text-brand-400 transition-colors">
-                        <i class="fa-solid fa-file-pdf"></i> Paper (PDF)
+                    <a href="https://www.redalyc.org/pdf/899/89930206.pdf" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-600 text-slate-200 hover:border-brand-500 hover:text-brand-500 transition-colors">
+                        <i class="fa-solid fa-file-pdf"></i> <span data-i18n="btn_paper_pdf">Paper (PDF)</span>
                     </a>
                     <a href="../index.html#projects"
                         class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-600 text-slate-200 hover:border-slate-400 transition-colors">
@@ -125,9 +124,9 @@
             </div>
 
             <div class="rounded-2xl overflow-hidden border border-slate-700 shadow-2xl bg-slate-900">
-                <img data-lang="en" src="../assets/img/FactoClass_frame_EN.png" alt="FactoClass overview (EN)"
+                <img data-lang="en" src="../assets/img/FactoClass_EN.jpeg" alt="FactoClass methodology flowchart (EN)"
                     class="w-full h-full object-cover max-h-[32rem]">
-                <img data-lang="es" src="../assets/img/FactoClass_frame_ES.png" alt="FactoClass overview (ES)"
+                <img data-lang="es" src="../assets/img/FactoClass_ES.jpeg" alt="Diagrama de metodología FactoClass (ES)"
                     class="w-full h-full object-cover max-h-[32rem] hidden">
             </div>
         </div>

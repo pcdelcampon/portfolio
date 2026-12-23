@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ClusterCarac | Portfolio</title>
     <link rel="icon" type="image/png" href="../assets/img/PCDCN8bits.png?v=2">
     <link rel="shortcut icon" href="../assets/img/PCDCN8bits.png?v=2">
@@ -44,10 +44,9 @@
         class="fixed top-0 left-0 right-0 w-full z-50 glass-panel nav-surface h-16 flex items-center backdrop-blur-md border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 w-full flex items-center justify-between">
             <a href="../index.html#projects"
-                class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-sm font-semibold"
-                data-i18n="project_back">
+                class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-sm font-semibold">
                 <i class="fa-solid fa-arrow-left"></i>
-                <span><< Back to portfolio</span>
+                <span data-i18n="project_back">Back to portfolio</span>
             </a>
             <div class="lang-switch flex items-center gap-2 text-sm px-2 py-1 rounded-full border shadow-sm">
                 <button id="btn-es" class="lang-btn flex items-center px-2 py-1 rounded-full shadow-sm transition-all hover:scale-105 hover:ring-2 hover:ring-cyan-400/60">
@@ -58,7 +57,7 @@
                     <img src="https://flagcdn.com/w40/gb.png" alt="English" title="English"
                         class="w-6 h-6 rounded-full">
                 </button>
-                <button id="theme-toggle"
+                <button id="theme-toggle" aria-label="Toggle Dark Mode"
                     class="lang-btn theme-btn flex items-center justify-center w-9 h-9 rounded-full shadow-sm transition-all hover:scale-105 hover:ring-2 hover:ring-cyan-400/60">
                     <i class="fa-solid fa-moon"></i>
                 </button>
@@ -76,8 +75,8 @@
                     <h1 class="project-title text-3xl md:text-4xl font-bold">Uncover the unique profile of every data
                         segment</h1>
                     <p class="project-desc text-lg leading-relaxed">
-                        <a href="https://github.com/pcdelcampon/ClusterCarac" class="text-brand-300 hover:text-brand-200 underline decoration-dotted"
-                            target="_blank" rel="noreferrer">ClusterCarac</a> is an R package that helps you understand what makes each group in your data unique.
+                        <a href="https://github.com/pcdelcampon/ClusterCarac" class="text-brand-300 hover:text-brand-500 underline decoration-dotted"
+                            target="_blank" rel="noopener noreferrer">ClusterCarac</a> is an R package that helps you understand what makes each group in your data unique.
                         Whether your groups come from clustering (k-means, hierarchical, etc.) or from predefined categories
                         like customer segments or regions, ClusterCarac reveals the traits that set one group apart from
                         another.
@@ -88,8 +87,8 @@
                     <h1 class="project-title text-3xl md:text-4xl font-bold">Descubre el perfil único de cada segmento de
                         datos</h1>
                     <p class="project-desc text-lg leading-relaxed">
-                        <a href="https://github.com/pcdelcampon/ClusterCarac" class="text-brand-300 hover:text-brand-200 underline decoration-dotted"
-                            target="_blank" rel="noreferrer">ClusterCarac</a> es un paquete de R que te ayuda a entender qué hace único a cada grupo en tus datos.
+                        <a href="https://github.com/pcdelcampon/ClusterCarac" class="text-brand-300 hover:text-brand-500 underline decoration-dotted"
+                            target="_blank" rel="noopener noreferrer">ClusterCarac</a> es un paquete de R que te ayuda a entender qué hace único a cada grupo en tus datos.
                         Ya sea que provengan de clustering (k-means, jerárquico, etc.) o de categorías predefinidas como
                         segmentos o regiones, ClusterCarac revela los rasgos que distinguen un grupo de otro.
                     </p>
@@ -103,7 +102,7 @@
                     <span class="tag-badge">FactoClass</span>
                 </div>
 
-                <div data-lang="es" class="flex flex-wrap gap-2 text-xs font-mono text-brand-100 hidden">
+                <div data-lang="es" class="project-tags flex flex-wrap gap-2 text-xs font-mono text-brand-100 hidden">
                     <span class="tag-badge">R</span>
                     <span class="tag-badge">Caracterización</span>
                     <span class="tag-badge">EDA</span>
@@ -112,8 +111,8 @@
                 </div>
 
                 <div class="flex flex-wrap gap-3">
-                    <a href="https://github.com/pcdelcampon/ClusterCarac" target="_blank"
-                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-600 text-slate-200 hover:border-brand-500 hover:text-brand-400 transition-colors">
+                    <a href="https://github.com/pcdelcampon/ClusterCarac" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-600 text-slate-200 hover:border-brand-500 hover:text-brand-500 transition-colors">
                         <i class="fa-brands fa-github"></i> <span data-i18n="project_repo_btn">View on GitHub</span>
                     </a>
                     <a href="../index.html#projects"
@@ -124,7 +123,7 @@
             </div>
 
             <div class="rounded-2xl overflow-hidden border border-slate-700 shadow-2xl bg-slate-900">
-                <a href="https://github.com/pcdelcampon/ClusterCarac" target="_blank" rel="noreferrer"
+                <a href="https://github.com/pcdelcampon/ClusterCarac" target="_blank" rel="noopener noreferrer"
                     class="block hover:opacity-95 transition">
                     <img src="../assets/img/ClusterCarac_inside.png" alt="ClusterCarac visualization"
                         class="w-full h-full object-cover max-h-[32rem]">
@@ -168,18 +167,16 @@
                 <section class="space-y-3">
                     <h3 class="text-xl font-semibold text-white">Why I created ClusterCarac</h3>
                     <p class="text-slate-300"><a href="https://github.com/pcdelcampon/ClusterCarac"
-                            class="text-brand-300 hover:text-brand-200 underline decoration-dotted" target="_blank"
-                            rel="noreferrer">ClusterCarac</a> exists because I wanted to bring back—in a modern, focused
+                            class="text-brand-300 hover:text-brand-500 underline decoration-dotted" target="_blank"
+                            rel="noopener noreferrer">ClusterCarac</a> exists because I wanted to bring back—in a modern, focused
                         way—the spirit of the characterization algorithms originally implemented in <a
-                            href="https://github.com/pcdelcampon/ClusterCarac"
-                            class="text-brand-300 hover:text-brand-200 underline decoration-dotted" target="_blank"
-                            rel="noreferrer">FactoClass</a>.</p>
-                    <p class="text-slate-300"><a href="https://github.com/pcdelcampon/ClusterCarac"
-                            class="text-brand-300 hover:text-brand-200 underline decoration-dotted" target="_blank"
-                            rel="noreferrer">FactoClass</a>, developed at the Universidad Nacional de Colombia with Professor
+                            href="factoclass.html"
+                            class="text-brand-300 hover:text-brand-500 underline decoration-dotted">FactoClass</a>.</p>
+                    <p class="text-slate-300"><a href="factoclass.html"
+                            class="text-brand-300 hover:text-brand-500 underline decoration-dotted">FactoClass</a>, developed at the Universidad Nacional de Colombia with Professor
                         <a href="https://www.linkedin.com/in/campo-el%C3%ADas-pardo-5ab19435/"
-                            class="text-brand-300 hover:text-brand-200 underline decoration-dotted" target="_blank"
-                            rel="noreferrer">Campo Elías Pardo</a> and collaborators, offered powerful tools for describing groups produced by
+                            class="text-brand-300 hover:text-brand-500 underline decoration-dotted" target="_blank"
+                            rel="noopener noreferrer">Campo Elías Pardo</a> and collaborators, offered powerful tools for describing groups produced by
                         clustering procedures. Many users asked how to interpret or extract the characterization results,
                         which highlighted a need.</p>
                     <p class="text-slate-300">ClusterCarac is my response: not a replacement for FactoClass, but a
@@ -223,18 +220,16 @@
                 <section class="space-y-3">
                     <h3 class="text-xl font-semibold text-white">Por qué creé ClusterCarac</h3>
                     <p class="text-slate-300"><a href="https://github.com/pcdelcampon/ClusterCarac"
-                            class="text-brand-300 hover:text-brand-200 underline decoration-dotted" target="_blank"
-                            rel="noreferrer">ClusterCarac</a> existe porque quise recuperar—de forma moderna y enfocada—el
+                            class="text-brand-300 hover:text-brand-500 underline decoration-dotted" target="_blank"
+                            rel="noopener noreferrer">ClusterCarac</a> existe porque quise recuperar—de forma moderna y enfocada—el
                         espíritu de los algoritmos de caracterización implementados en <a
-                            href="https://github.com/pcdelcampon/ClusterCarac"
-                            class="text-brand-300 hover:text-brand-200 underline decoration-dotted" target="_blank"
-                            rel="noreferrer">FactoClass</a>.</p>
-                    <p class="text-slate-300"><a href="https://github.com/pcdelcampon/ClusterCarac"
-                            class="text-brand-300 hover:text-brand-200 underline decoration-dotted" target="_blank"
-                            rel="noreferrer">FactoClass</a>, desarrollado en la Universidad Nacional de Colombia con el profesor
+                            href="factoclass.html"
+                            class="text-brand-300 hover:text-brand-500 underline decoration-dotted">FactoClass</a>.</p>
+                    <p class="text-slate-300"><a href="factoclass.html"
+                            class="text-brand-300 hover:text-brand-500 underline decoration-dotted">FactoClass</a>, desarrollado en la Universidad Nacional de Colombia con el profesor
                         <a href="https://www.linkedin.com/in/campo-el%C3%ADas-pardo-5ab19435/"
-                            class="text-brand-300 hover:text-brand-200 underline decoration-dotted" target="_blank"
-                            rel="noreferrer">Campo Elías Pardo</a> y otros colaboradores, ofrecía herramientas potentes para describir los grupos
+                            class="text-brand-300 hover:text-brand-500 underline decoration-dotted" target="_blank"
+                            rel="noopener noreferrer">Campo Elías Pardo</a> y otros colaboradores, ofrecía herramientas potentes para describir los grupos
                         generados por procedimientos de clustering. Muchas personas preguntaban cómo interpretar o extraer
                         esas caracterizaciones, y eso evidenció una necesidad.</p>
                     <p class="text-slate-300">ClusterCarac es mi respuesta: no pretende reemplazar a FactoClass, sino ser un
