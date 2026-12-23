@@ -1,14 +1,14 @@
 /**
  * Main Portfolio Logic
- * Handles animations, interactions and data visualizations
+ * Handles animations, interactions, accessibility, and theme state
  */
 
 document.addEventListener('DOMContentLoaded', () => {
     initHeroAnimation();
     initScrollAnimations();
-    initSkillChart();
     initMobileNav();
     initThemeToggle();
+    initCopyEmail();
 });
 
 /* =========================================
@@ -18,14 +18,23 @@ function initHeroAnimation() {
     const canvas = document.getElementById('hero-canvas');
     if (!canvas) return;
 
+    // Respect user reduced motion preference
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) {
+        canvas.style.display = 'none';
+        return;
+    }
+
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
     let width, height;
     let particles = [];
     let animationId = null;
     let running = true;
+    let resizeTimer = null;
 
-    // Configuration
-    const particleCount = 60;
+    const particleCount = 55;
     const connectionDistance = 150;
     const mouseDistance = 200;
 
@@ -33,10 +42,13 @@ function initHeroAnimation() {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
     }
-    window.addEventListener('resize', resize);
+
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resize, 120);
+    });
     resize();
 
-    // Mouse tracking
     let mouse = { x: null, y: null };
     window.addEventListener('mousemove', (e) => {
         mouse.x = e.clientX;
@@ -47,7 +59,6 @@ function initHeroAnimation() {
         mouse.y = null;
     });
 
-    // Particle Class
     class Particle {
         constructor() {
             this.x = Math.random() * width;
@@ -61,49 +72,31 @@ function initHeroAnimation() {
             this.x += this.vx;
             this.y += this.vy;
 
-            // Bounce off edges
             if (this.x < 0 || this.x > width) this.vx *= -1;
             if (this.y < 0 || this.y > height) this.vy *= -1;
 
-            // Mouse interaction
-            if (mouse.x != null) {
-                let dx = mouse.x - this.x;
-                let dy = mouse.y - this.y;
-                let distance = Math.sqrt(dx * dx + dy * dy);
+            if (mouse.x !== null) {
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
 
-                if (distance < mouseDistance) {
-                    const forceDirectionX = dx / distance;
-                    const forceDirectionY = dy / distance;
+                if (distance > 0 && distance < mouseDistance) {
                     const force = (mouseDistance - distance) / mouseDistance;
-                    const directionX = forceDirectionX * force * 0.5;
-                    const directionY = forceDirectionY * force * 0.5;
-                    this.vx += directionX;
-                    this.vy += directionY;
+                    this.vx += (dx / distance) * force * 0.5;
+                    this.vy += (dy / distance) * force * 0.5;
                 }
             }
         }
-
-        draw() {
-            const darkColor = 'rgba(0, 191, 196, 0.5)'; // Teal
-            const lightColor = 'rgba(248, 118, 109, 0.5)'; // Coral for light mode (same alpha as dark)
-            ctx.fillStyle = document.body.classList.contains('theme-light') ? lightColor : darkColor;
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fill();
-        }
     }
 
-    // Init particles
     particles = [];
     for (let i = 0; i < particleCount; i++) {
         particles.push(new Particle());
     }
 
-    // Colors
-    const darkColor = 'rgba(0, 191, 196, 0.5)'; // Teal
-    const lightColor = 'rgba(248, 118, 109, 0.5)'; // Coral
+    const darkColor = 'rgba(0, 191, 196, 0.5)';
+    const lightColor = 'rgba(248, 118, 109, 0.5)';
 
-    // Animation Loop
     function animate() {
         if (!running) return;
         ctx.clearRect(0, 0, width, height);
@@ -117,16 +110,14 @@ function initHeroAnimation() {
         for (let i = 0; i < particles.length; i++) {
             particles[i].update();
 
-            // Draw function inlined/optimized to share state
             ctx.beginPath();
             ctx.arc(particles[i].x, particles[i].y, particles[i].size, 0, Math.PI * 2);
             ctx.fill();
 
-            // Draw connections
-            for (let j = i; j < particles.length; j++) {
-                let dx = particles[i].x - particles[j].x;
-                let dy = particles[i].y - particles[j].y;
-                let distance = Math.sqrt(dx * dx + dy * dy);
+            for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
 
                 if (distance < connectionDistance) {
                     ctx.beginPath();
@@ -143,11 +134,13 @@ function initHeroAnimation() {
         }
         animationId = requestAnimationFrame(animate);
     }
+
     const start = () => {
         if (running) return;
         running = true;
         animationId = requestAnimationFrame(animate);
     };
+
     const stop = () => {
         running = false;
         if (animationId) {
@@ -171,64 +164,70 @@ function initHeroAnimation() {
    2. Scroll Animations (Fade In Up)
    ========================================= */
 function initScrollAnimations() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+
     const observerOptions = {
         threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px"
+        rootMargin: '0px 0px -50px 0px'
     };
 
-    const observer = new IntersectionObserver((entries) => {
+    const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('opacity-100', 'translate-y-0');
                 entry.target.classList.remove('opacity-0', 'translate-y-10');
+                obs.unobserve(entry.target);
             }
         });
     }, observerOptions);
 
-    // Select all elements to animate (add proper classes in CSS/HTML first)
-    // For now we add a helper class dynamically to sections
-    document.querySelectorAll('section > div').forEach(section => {
+    // Exclude #hero so above-the-fold LCP content is immediately visible
+    document.querySelectorAll('section:not(#hero) > div').forEach(section => {
         section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
         observer.observe(section);
     });
 }
 
 /* =========================================
-   3. D3 Skill Chart (Placeholder)
-   ========================================= */
-function initSkillChart() {
-    // Placeholder for D3 skills chart -> future improvement
-    const container = document.getElementById('skill-chart');
-    if (!container) return;
-    if (container.dataset.disabled === "true") return;
-}
-
-/* =========================================
-   4. Mobile Navigation Toggle
+   3. Mobile Navigation Toggle
    ========================================= */
 function initMobileNav() {
     const toggle = document.getElementById('nav-toggle');
     const menu = document.getElementById('nav-menu');
     if (!toggle || !menu) return;
 
-    const closeMenu = () => {
-        if (!menu.classList.contains('hidden')) {
-            menu.classList.add('hidden');
-        }
+    const setMenuOpen = (open) => {
+        menu.classList.toggle('hidden', !open);
+        toggle.setAttribute('aria-expanded', String(open));
     };
 
-    toggle.addEventListener('click', () => {
-        menu.classList.toggle('hidden');
+    toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !menu.classList.contains('hidden');
+        setMenuOpen(!isOpen);
     });
 
-    // Close menu after selecting any link or button in the nav (mobile)
     menu.querySelectorAll('a, button').forEach(item => {
-        item.addEventListener('click', closeMenu);
+        item.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!menu.classList.contains('hidden') && !menu.contains(e.target) && !toggle.contains(e.target)) {
+            setMenuOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+            setMenuOpen(false);
+            toggle.focus();
+        }
     });
 }
 
 /* =========================================
-   5. Theme Toggle (Light/Dark)
+   4. Theme Toggle (Light/Dark)
    ========================================= */
 function initThemeToggle() {
     const toggle = document.getElementById('theme-toggle');
@@ -236,32 +235,75 @@ function initThemeToggle() {
 
     const icon = toggle.querySelector('i');
     const setTheme = (mode) => {
-        if (mode === 'light') {
-            document.documentElement.classList.add('theme-light');
-            document.body.classList.add('theme-light');
-            if (icon) {
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            }
-            localStorage.setItem('theme', 'light');
-        } else {
-            document.documentElement.classList.remove('theme-light');
-            document.body.classList.remove('theme-light');
-            if (icon) {
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
-            }
-            localStorage.setItem('theme', 'dark');
+        const isLight = mode === 'light';
+        document.documentElement.classList.toggle('theme-light', isLight);
+        document.body.classList.toggle('theme-light', isLight);
+        toggle.setAttribute('aria-pressed', String(isLight));
+        if (icon) {
+            icon.classList.toggle('fa-sun', isLight);
+            icon.classList.toggle('fa-moon', !isLight);
         }
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
     };
 
-    // Restore theme preference; default to dark if none saved or no preference detected
     const saved = window.__PREFERRED_THEME || localStorage.getItem('theme');
-    // Default to dark when no preference has been stored; otherwise respect saved
     setTheme(saved ? saved : 'dark');
 
     toggle.addEventListener('click', () => {
         const isLight = document.body.classList.contains('theme-light');
         setTheme(isLight ? 'dark' : 'light');
+    });
+}
+
+/* =========================================
+   5. Copy Email Action
+   ========================================= */
+function initCopyEmail() {
+    const btn = document.getElementById('copy-email-btn');
+    if (!btn) return;
+
+    const label = btn.querySelector('span');
+    const icon = btn.querySelector('i');
+    const email = btn.getAttribute('data-email');
+    if (!email) return;
+
+    let resetTimer = null;
+
+    const showCopiedFeedback = () => {
+        const copiedText = (typeof window.getTranslation === 'function' && window.getTranslation('footer_copied')) || 'Copied!';
+        if (label) label.textContent = copiedText;
+        if (icon) {
+            icon.classList.remove('fa-regular', 'fa-copy');
+            icon.classList.add('fa-solid', 'fa-check');
+        }
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+            const defaultText = (typeof window.getTranslation === 'function' && window.getTranslation('footer_copy_email')) || 'Copy email';
+            if (label) label.textContent = defaultText;
+            if (icon) {
+                icon.classList.remove('fa-solid', 'fa-check');
+                icon.classList.add('fa-regular', 'fa-copy');
+            }
+        }, 2000);
+    };
+
+    btn.addEventListener('click', async () => {
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(email);
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = email;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            }
+            showCopiedFeedback();
+        } catch (err) {
+            window.location.href = `mailto:${email}`;
+        }
     });
 }

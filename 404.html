@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
+    <title data-title-en="Page Not Found | Portfolio Pedro C." data-title-es="Página no encontrada | Portafolio Pedro C.">
+        Page Not Found | Portfolio Pedro C.</title>
+    <link rel="icon" type="image/png" href="assets/img/PCDCN8bits.png?v=2">
+    <link rel="shortcut icon" href="assets/img/PCDCN8bits.png?v=2">
+
+    <link rel="stylesheet" href="assets/css/tailwind.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            var lang = localStorage.getItem('preferred_language');
+            if (t === 'light') {
+                document.documentElement.classList.add('theme-light');
+                window.__PREFERRED_THEME = 'light';
+                document.addEventListener('DOMContentLoaded', function () {
+                    document.body.classList.add('theme-light');
+                });
+            } else {
+                window.__PREFERRED_THEME = 'dark';
+            }
+            if (lang) {
+                window.__PREFERRED_LANG = lang;
+            }
+        })();
+    </script>
+</head>
+
+<body class="antialiased selection:bg-brand-500 selection:text-white min-h-screen flex items-center justify-center px-4">
+    <main class="glass-panel rounded-2xl p-8 max-w-2xl w-full text-center space-y-6 shadow-2xl">
+        <div class="font-mono text-sm font-bold text-brand-secondary tracking-widest uppercase">HTTP 404</div>
+        <h1 class="text-4xl md:text-6xl font-bold gradient-text" data-lang="en">Page not found</h1>
+        <h1 class="text-4xl md:text-6xl font-bold gradient-text hidden" data-lang="es">Página no encontrada</h1>
+        <p class="text-slate-300 text-lg" data-lang="en">
+            The page you are looking for does not exist or was moved. You can return to the main portfolio below.
+        </p>
+        <p class="text-slate-300 text-lg hidden" data-lang="es">
+            La página que buscas no existe o fue movida. Puedes volver al portafolio principal desde aquí.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+            <a href="index.html"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all btn-hero">
+                <i class="fa-solid fa-house"></i>
+                <span data-i18n="project_back">Back to portfolio</span>
+            </a>
+        </div>
+    </main>
+
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
