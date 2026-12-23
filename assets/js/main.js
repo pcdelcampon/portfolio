@@ -40,7 +40,7 @@ function initHeroAnimation() {
     let mouse = { x: null, y: null };
     window.addEventListener('mousemove', (e) => {
         mouse.x = e.clientX;
-        mouse.y = e.clientY + window.scrollY; // Adjust for scroll if canvas is fixed/absolute
+        mouse.y = e.clientY;
     });
     window.addEventListener('mouseout', () => {
         mouse.x = null;
@@ -237,6 +237,7 @@ function initThemeToggle() {
     const icon = toggle.querySelector('i');
     const setTheme = (mode) => {
         if (mode === 'light') {
+            document.documentElement.classList.add('theme-light');
             document.body.classList.add('theme-light');
             if (icon) {
                 icon.classList.remove('fa-moon');
@@ -244,6 +245,7 @@ function initThemeToggle() {
             }
             localStorage.setItem('theme', 'light');
         } else {
+            document.documentElement.classList.remove('theme-light');
             document.body.classList.remove('theme-light');
             if (icon) {
                 icon.classList.remove('fa-sun');

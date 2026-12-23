@@ -29,6 +29,24 @@
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/theme.css">
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            var lang = localStorage.getItem('preferred_language');
+            if (t === 'light') {
+                document.documentElement.classList.add('theme-light');
+                window.__PREFERRED_THEME = 'light';
+                document.addEventListener('DOMContentLoaded', function () {
+                    document.body.classList.add('theme-light');
+                });
+            } else {
+                window.__PREFERRED_THEME = 'dark';
+            }
+            if (lang) {
+                window.__PREFERRED_LANG = lang;
+            }
+        })();
+    </script>
 </head>
 
 <body class="antialiased selection:bg-brand-500 selection:text-white">
@@ -51,7 +69,7 @@
                 </div>
                 <div class="flex items-center gap-4">
                     <div id="nav-menu"
-                        class="nav-menu-panel hidden flex-col gap-4 bg-slate-900/95 rounded-2xl p-4 shadow-2xl absolute right-4 top-20 w-48 md:w-auto md:shadow-none md:bg-transparent md:p-0 md:flex md:flex-row md:items-center md:gap-6 md:gap-8 md:static md:rounded-none md:top-auto md:right-auto">
+                        class="nav-menu-panel hidden flex-col gap-4 bg-slate-900/95 rounded-2xl p-4 shadow-2xl absolute right-4 top-20 w-48 md:w-auto md:shadow-none md:bg-transparent md:p-0 md:flex md:flex-row md:items-center md:gap-8 md:static md:rounded-none md:top-auto md:right-auto">
                         <div class="flex flex-col gap-3 md:flex-row md:items-baseline md:space-x-8 md:gap-0">
                             <a href="#hero"
                                 class="hover:text-brand-500 px-3 py-2 rounded-md text-sm font-medium transition-colors"
@@ -87,7 +105,7 @@
                         </button>
                     </div>
                     <button id="nav-toggle" aria-label="Open Mobile Menu"
-                        class="md:hidden flex items-center justify-center w-12 h-12 rounded-full bg-brand-600 text-white shadow-xl border border-brand-500/80 hover:bg-brand-500 hover:scale-105 hover:ring-2 hover:ring-white/60 transition focus:outline-none focus:ring-2 focus:ring-white/70">
+                        class="md:hidden flex items-center justify-center w-12 h-12 rounded-full bg-brand-600 text-white shadow-xl border border-brand-500 hover:bg-brand-500 hover:scale-105 hover:ring-2 hover:ring-white/60 transition focus:outline-none focus:ring-2 focus:ring-white/70">
                         <i class="fa-solid fa-bars text-2xl drop-shadow"></i>
                     </button>
                 </div>
@@ -214,7 +232,7 @@
                         <span class="text-brand-500 font-mono text-2xl">01.</span> <span data-i18n="about_title">Sobre
                             Mi</span>
                     </h2>
-                    <div class="prose prose-invert text-slate-300">
+                    <div class="text-slate-300">
                         <p class="mb-4" data-i18n="about_p1">
                             Data Scientist and Statistician with 12+ years of experience leveraging large datasets to
                             generate clear, actionable insights that support strategic decision-making.
@@ -273,8 +291,8 @@
                                     <span class="bg-purple-900/50 px-2 py-1 rounded">ggplot2</span>
                                 </div>
                                 <div class="flex gap-3">
-                                    <a href="projects/anuario-movilidad.html" class="btn-project">View
-                                        Project</a>
+                                    <a href="projects/anuario-movilidad.html" class="btn-project"
+                                        data-i18n="btn_view_project">View Project</a>
                                 </div>
                             </div>
                         </div>
@@ -292,7 +310,7 @@
                                     <h3 class="text-lg font-bold text-white" data-i18n="proj_cluster_title">
                                         ClusterCarac: Clusters &amp; Classifications</h3>
                                 </div>
-                                <p class="text-slate-300 text-sm" data-i18n="proj_cluster_desc">
+                                <p class="card-desc text-sm" data-i18n="proj_cluster_desc">
                                     R package that surfaces what defines each cluster or category; retro-inspired
                                     characterization preview.
                                 </p>
@@ -305,8 +323,8 @@
                                     <span class="bg-brand-900/50 px-2 py-1 rounded">Characterization</span>
                                 </div>
                                 <div class="flex gap-3">
-                                    <a href="projects/cluster-carac.html" class="btn-project">View
-                                        Project</a>
+                                    <a href="projects/cluster-carac.html" class="btn-project"
+                                        data-i18n="btn_view_project">View Project</a>
                                 </div>
                             </div>
                         </div>
@@ -324,7 +342,7 @@
                                     <h3 class="text-lg font-bold text-white" data-i18n="proj_factoclass_title">
                                         FactoClass: letting data reveal their own structure</h3>
                                 </div>
-                                <p class="text-slate-300 text-sm" data-i18n="proj_factoclass_desc">
+                                <p class="card-desc text-sm" data-i18n="proj_factoclass_desc">
                                     Early Statistics work: factorial + clustering pipeline (Ward/K-means) inspired by
                                     Lebart,
                                     guided by Campo Elías Pardo.
@@ -338,15 +356,16 @@
                                     <span class="bg-emerald-900/60 px-2 py-1 rounded">Applied Statistics</span>
                                 </div>
                                 <div class="flex gap-3">
-                                    <a href="projects/factoclass.html" class="btn-project">View
-                                        Project</a>
+                                    <a href="projects/factoclass.html" class="btn-project"
+                                        data-i18n="btn_view_project">View Project</a>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="w-full flex justify-center mt-12 z-20">
+        </div>
+        <div class="w-full flex justify-center mt-12 z-20">
                 <a href="#contact" aria-label="Scroll to contact"
                     class="animate-bounce p-2 cursor-pointer text-slate-500 hover:text-brand-500 transition-colors">
                     <i class="fa-solid fa-chevron-down text-xl"></i>
@@ -386,9 +405,9 @@
         </div>
         <div class="flex justify-center gap-8 text-3xl text-slate-400">
             <a href="https://www.linkedin.com/in/pcdelcampon" target="_blank" rel="noopener noreferrer"
-                class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
+                aria-label="LinkedIn" class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
             <a href="https://github.com/pcdelcampon" target="_blank" rel="noopener noreferrer"
-                class="hover:text-white"><i class="fa-brands fa-github"></i></a>
+                aria-label="GitHub" class="hover:text-white"><i class="fa-brands fa-github"></i></a>
         </div>
         <div class="mt-10 text-sm text-slate-600 font-mono" data-i18n="footer_copy">&copy; 2024 Pedro C. Del Campo.
             Gracias a VibeCoding por hacer este portafolio posible.</div>

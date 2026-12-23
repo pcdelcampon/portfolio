@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
@@ -41,9 +41,9 @@
     <!-- Compact Navigation -->
     <nav class="fixed top-0 left-0 right-0 w-full z-50 glass-panel nav-surface h-16 flex items-center backdrop-blur-md border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 w-full flex justify-between">
-            <a href="index.html#projects" class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors">
+            <a href="index.html#projects" class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-sm font-semibold">
                 <i class="fa-solid fa-arrow-left"></i>
-                <span class="font-bold font-mono">Volver al Portafolio</span>
+                <span data-i18n="project_back">Back to portfolio</span>
             </a>
             <div class="lang-switch flex items-center gap-2 text-sm px-2 py-1 rounded-full border shadow-sm">
                 <button id="btn-es" class="lang-btn flex items-center px-2 py-1 rounded-full shadow-sm transition-all hover:scale-105 hover:ring-2 hover:ring-cyan-400/60">
@@ -54,7 +54,7 @@
                     <img src="https://flagcdn.com/w40/gb.png" alt="English" title="English"
                         class="w-6 h-6 rounded-full">
                 </button>
-                <button id="theme-toggle"
+                <button id="theme-toggle" aria-label="Toggle Dark Mode"
                     class="lang-btn theme-btn flex items-center justify-center w-9 h-9 rounded-full shadow-sm transition-all hover:scale-105 hover:ring-2 hover:ring-cyan-400/60">
                     <i class="fa-solid fa-moon"></i>
                 </button>
@@ -77,25 +77,41 @@
                     <span class="tag-badge">Shiny</span>
                 </div>
                 <div class="flex flex-wrap gap-3">
-                    <a id="project-repo" href="#" target="_blank"
-                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-600 text-slate-200 hover:border-brand-500 hover:text-brand-400 transition-colors">
-                        <i class="fa-brands fa-github"></i> View on GitHub
+                    <a id="project-repo" href="#" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-600 text-slate-200 hover:border-brand-500 hover:text-brand-500 transition-colors">
+                        <i class="fa-brands fa-github"></i> <span data-i18n="project_repo_btn">View on GitHub</span>
                     </a>
-                    <a href="index.html"
+                    <a href="index.html#projects"
                         class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-600 text-slate-200 hover:border-slate-400 transition-colors">
-                        <i class="fa-solid fa-arrow-left"></i> Back to portfolio
+                        <i class="fa-solid fa-arrow-left"></i> <span data-i18n="project_back">Back to portfolio</span>
                     </a>
                 </div>
             </div>
 
             <div class="rounded-2xl overflow-hidden border border-slate-700 shadow-2xl bg-slate-900">
-                <img id="project-image" src="https://via.placeholder.com/1200x800" alt="Project visual"
-                    class="w-full h-full object-cover max-h-[32rem]">
+                <img id="project-image"
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'%3E%3Crect width='1200' height='800' fill='%231e293b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2394a3b8' font-family='sans-serif' font-size='32'%3EProject Preview%3C/text%3E%3C/svg%3E"
+                    alt="Project visual" class="w-full h-full object-cover max-h-[32rem]">
             </div>
         </div>
     </main>
 
     <script>
+        function isSafeHttpUrl(value) {
+            try {
+                const parsed = new URL(value);
+                return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function isSafeImageSrc(value) {
+            if (!value) return false;
+            if (/^assets\/[a-zA-Z0-9._/-]+$/.test(value)) return true;
+            return isSafeHttpUrl(value);
+        }
+
         // Leer parámetros de la URL para título, descripción, imagen, repo y tags
         const urlParams = new URLSearchParams(window.location.search);
         const title = urlParams.get('title');
@@ -104,16 +120,16 @@
         const repo = urlParams.get('repo');
         const tags = urlParams.get('tags');
 
-        if (title) document.getElementById('project-title').innerText = title;
-        if (desc) document.getElementById('project-desc').innerText = desc;
+        if (title) document.getElementById('project-title').textContent = title;
+        if (desc) document.getElementById('project-desc').textContent = desc;
 
-        if (img) {
+        if (img && isSafeImageSrc(img)) {
             const imgEl = document.getElementById('project-image');
             imgEl.src = img;
         }
 
         const repoLink = document.getElementById('project-repo');
-        if (repo) {
+        if (repo && isSafeHttpUrl(repo)) {
             repoLink.href = repo;
         } else {
             repoLink.style.display = 'none';
@@ -122,7 +138,7 @@
         if (tags) {
             const tagContainer = document.getElementById('project-tags');
             tagContainer.innerHTML = '';
-                tags.split(',').map(t => t.trim()).filter(Boolean).forEach(t => {
+            tags.split(',').map(t => t.trim()).filter(Boolean).forEach(t => {
                 const span = document.createElement('span');
                 span.className = 'tag-badge';
                 span.textContent = t;
@@ -130,6 +146,8 @@
             });
         }
     </script>
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/main.js"></script>
 </body>
 
 </html>

@@ -43,6 +43,7 @@ body.theme-light .card {
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
 }
 
+html.theme-light,
 body.theme-light {
     --bg: #ffffff;
     --text: #0f172a;
@@ -78,18 +79,18 @@ body.theme-light {
     border: 1px solid var(--border);
 }
 
+.lang-btn.is-active {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
 .theme-btn {
     color: var(--text);
     background: transparent;
     box-shadow: none;
 }
 
-.theme-btn:hover,
-.theme-btn:focus-visible {
-    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-primary) 30%, transparent);
-}
-
-/* Explicit fallbacks per theme for better browser support */
+/* Per-theme hover/focus glow */
 body.theme-light .theme-btn:hover,
 body.theme-light .theme-btn:focus-visible {
     box-shadow: 0 0 0 6px rgba(248, 118, 109, 0.35);
@@ -105,8 +106,9 @@ body:not(.theme-light) .theme-btn:focus-visible {
 }
 
 body.theme-light .card-tags span {
+    background-color: rgba(15, 23, 42, 0.08);
     color: #0f172a;
-    filter: brightness(1.15) saturate(1.05);
+    border: 1px solid rgba(15, 23, 42, 0.14);
 }
 
 body.theme-light .lang-switch {
@@ -160,6 +162,15 @@ body.theme-light .tag-badge {
 /* Fix text visibility in light mode for legacy classes */
 body.theme-light .text-white {
     color: #0f172a !important;
+}
+
+body.theme-light .contact-btn,
+body.theme-light #nav-toggle {
+    color: #ffffff !important;
+}
+
+body.theme-light .text-brand-300 {
+    color: #0e7490 !important;
 }
 
 
@@ -260,10 +271,18 @@ body.theme-light .btn-hero {
 }
 
 body.theme-light .nav-menu-panel {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.96);
     color: #0f172a;
-    border-color: transparent;
-    box-shadow: none;
+    border-color: rgba(15, 23, 42, 0.12);
+    box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.12);
+}
+
+@media (min-width: 768px) {
+    body.theme-light .nav-menu-panel {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+    }
 }
 
 body.theme-light .btn-outline {

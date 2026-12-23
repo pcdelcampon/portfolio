@@ -9,8 +9,11 @@ const translations = {
         nav_projects: "Portafolio",
         nav_viz: "Viz Lab",
         nav_contact: "Contacto",
-        project_back: "<< Volver al portafolio",
+        project_back: "Volver al portafolio",
         project_repo_btn: "Ver en GitHub",
+        btn_view_project: "Ver proyecto",
+        btn_cran_ref: "Referencia en CRAN",
+        btn_paper_pdf: "Artículo (PDF)",
         proj_cluster_title: "Descubre el perfil único de cada segmento de datos",
         proj_cluster_desc: "Paquete en R que muestra qué define cada cluster o categoría; vista previa retro de la caracterización.",
 
@@ -60,7 +63,7 @@ const translations = {
         footer_title: "¿Requieres entender mejor tus datos? Conversemos",
         footer_desc: "Estoy abierto a nuevas oportunidades en Estadística, Machine Learning, Ciencia de Datos y Visualización. Si quieres preguntar algo o simplemente saludar, estaré encantado de responder.",
         footer_cta: "¡Di hola!",
-        footer_copy: "&copy; 2024 Pedro C. Del Campo. Portafolio profesional... Gracias a VibeCoding por hacer este portafolio posible."
+        footer_copy: "© 2024 Pedro C. Del Campo. Portafolio profesional... Gracias a VibeCoding por hacer este portafolio posible."
     },
     en: {
         nav_home: "Home",
@@ -68,8 +71,11 @@ const translations = {
         nav_projects: "Portfolio",
         nav_viz: "Viz Lab",
         nav_contact: "Contact",
-        project_back: "<< Back to portfolio",
+        project_back: "Back to portfolio",
         project_repo_btn: "View on GitHub",
+        btn_view_project: "View Project",
+        btn_cran_ref: "CRAN reference",
+        btn_paper_pdf: "Paper (PDF)",
         proj_cluster_title: "Uncover the unique profile of every data segment",
         proj_cluster_desc: "R package that surfaces what defines each cluster or category; retro-inspired characterization preview.",
 
@@ -119,7 +125,7 @@ const translations = {
         footer_title: "Need insights from your data? Let’s talk",
         footer_desc: "I’m open to new opportunities in Statistics, Machine Learning, Data Science, and Visualization. If you’d like to ask something, or simply say hello, I’ll be happy to answer.",
         footer_cta: "Say hello!",
-        footer_copy: "&copy; 2024 Pedro C. Del Campo. Professional portfolio... Thanks to VibeCoding for making this portfolio possible."
+        footer_copy: "© 2024 Pedro C. Del Campo. Professional portfolio... Thanks to VibeCoding for making this portfolio possible."
     }
 };
 
@@ -127,6 +133,7 @@ let currentLang = 'en';
 
 function setLanguage(lang) {
     currentLang = lang;
+    document.documentElement.lang = lang;
 
     // Update all elements with data-i18n attribute
     document.querySelectorAll('[data-i18n]').forEach(element => {
@@ -141,18 +148,22 @@ function setLanguage(lang) {
         }
     });
 
-    // Update Toggle Buttons visual state (Flags)
+    // Update Toggle Buttons visual state (Flags) without stripping base button classes
     const btnEs = document.getElementById('btn-es');
     const btnEn = document.getElementById('btn-en');
 
-    // Base classes for flags
-    const activeClass = 'w-6 h-6 cursor-pointer transition-all hover:scale-110 shadow-lg scale-110';
-    const inactiveClass = 'w-6 h-6 cursor-pointer transition-all hover:scale-110 opacity-40 grayscale hover:grayscale-0 hover:opacity-100';
+    const applyLangBtnState = (btn, isActive) => {
+        if (!btn) return;
+        btn.classList.toggle('is-active', isActive);
+        btn.classList.toggle('opacity-40', !isActive);
+        btn.classList.toggle('grayscale', !isActive);
+        btn.classList.toggle('hover:grayscale-0', !isActive);
+        btn.classList.toggle('hover:opacity-100', !isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+    };
 
-    if (btnEs && btnEn) {
-        btnEs.className = lang === 'es' ? activeClass : inactiveClass;
-        btnEn.className = lang === 'en' ? activeClass : inactiveClass;
-    }
+    applyLangBtnState(btnEs, lang === 'es');
+    applyLangBtnState(btnEn, lang === 'en');
 
     // Toggle content blocks that are language-specific
     document.querySelectorAll('[data-lang]').forEach(element => {
