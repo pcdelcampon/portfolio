@@ -146,6 +146,20 @@ body:not(.theme-light) .theme-btn:focus-visible {
     height: 100%;
 }
 
+.project-card-media {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    overflow: hidden;
+}
+
+.project-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
 .project-card-body {
     display: flex;
     flex-direction: column;
