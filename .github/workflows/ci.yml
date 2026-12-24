@@ -1,0 +1,72 @@
+name: Portfolio Quality Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate local assets, links, HTML & hygiene
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import sys
+          from pathlib import Path
+
+          root = Path(".")
+          errors = []
+
+          # 1. Hygiene check: no Windows shortcuts or oversized images (> 500 KB)
+          for p in root.rglob("*"):
+              if ".git" in p.parts:
+                  continue
+              if p.suffix.lower() == ".lnk":
+                  errors.append(f"Disallowed shortcut file: {p}")
+              if p.is_file() and p.parent.as_posix().startswith("assets/img") and p.stat().st_size > 500 * 1024:
+                  errors.append(f"Image exceeds 500 KB ({p.stat().st_size // 1024} KB): {p}")
+
+          # 2. Check all local src/href references and JSON-LD in HTML files
+          html_files = sorted(list(root.glob("*.html")) + list(root.glob("projects/*.html")))
+          attr_re = re.compile(r'(?:src|href|data-src-en|data-src-es)="([^"]+)"')
+          ld_re = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+
+          for hf in html_files:
+              text = hf.read_text(encoding="utf-8")
+              for m in attr_re.finditer(text):
+                  ref = m.group(1)
+                  if ref.startswith(("http://", "https://", "mailto:", "#", "data:")):
+                      continue
+                  clean_ref = ref.split("?")[0].split("#")[0]
+                  if not clean_ref:
+                      continue
+                  target = (hf.parent / clean_ref).resolve()
+                  if not target.exists():
+                      errors.append(f"Broken local reference in {hf}: {ref}")
+
+              for m in ld_re.finditer(text):
+                  try:
+                      json.loads(m.group(1))
+                  except json.JSONDecodeError as exc:
+                      errors.append(f"Invalid JSON-LD in {hf}: {exc}")
+
+          if errors:
+              print("Quality checks failed:")
+              for e in errors:
+                  print(" -", e)
+              sys.exit(1)
+
+          print(f"All quality checks passed across {len(html_files)} HTML files.")
+          PY

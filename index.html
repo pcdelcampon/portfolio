@@ -4,21 +4,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Pedro C.</title>
+    <title data-title-en="Pedro C. Del Campo | Data Scientist &amp; Statistician"
+        data-title-es="Pedro C. Del Campo | Estadístico y Científico de Datos">Pedro C. Del Campo | Data Scientist &amp;
+        Statistician</title>
+    <link rel="canonical" href="https://pcdelcampon.github.io/portfolio/">
     <link rel="icon" type="image/png" href="assets/img/PCDCN8bits.png?v=2">
     <link rel="shortcut icon" href="assets/img/PCDCN8bits.png?v=2">
-    <!-- Social Sharing Preview -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Data Scientist &amp; Statistician">
-    <meta property="og:description" content="Hello, I am Pedro. This is my portfolio.">
+
+    <!-- Social Sharing & SEO -->
     <meta name="description"
-        content="Data Scientist & Statistician portfolio. Expertise in Machine Learning, Predictive Modeling, and Data Visualization.">
+        content="Portfolio of Pedro C. Del Campo, Data Scientist &amp; Statistician with 12+ years of experience in statistical modeling, machine learning, R packages (FactoClass, ClusterCarac), and data visualization.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pedro C. Del Campo | Data Scientist &amp; Statistician">
+    <meta property="og:description"
+        content="Transforming complex data into clear, actionable insights through statistical modeling, machine learning, and data visualization.">
     <meta property="og:image" content="https://pcdelcampon.github.io/portfolio/assets/img/PCDCN8bits.png">
     <meta property="og:url" content="https://pcdelcampon.github.io/portfolio/">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Data Scientist &amp; Statistician">
-    <meta name="twitter:description" content="Hello, I am Pedro. This is my portfolio.">
+    <meta name="twitter:title" content="Pedro C. Del Campo | Data Scientist &amp; Statistician">
+    <meta name="twitter:description"
+        content="Transforming complex data into clear, actionable insights through statistical modeling, machine learning, and data visualization.">
     <meta name="twitter:image" content="https://pcdelcampon.github.io/portfolio/assets/img/PCDCN8bits.png">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "name": "Pedro C. Del Campo",
+          "jobTitle": "Data Scientist & Statistician",
+          "url": "https://pcdelcampon.github.io/portfolio/",
+          "image": "https://pcdelcampon.github.io/portfolio/assets/img/PCDCN8bits.png",
+          "email": "mailto:pcdelcampon@gmail.com",
+          "sameAs": [
+            "https://www.linkedin.com/in/pcdelcampon",
+            "https://github.com/pcdelcampon"
+          ],
+          "knowsAbout": [
+            "Statistics",
+            "Data Science",
+            "Machine Learning",
+            "Multivariate Analysis",
+            "Data Visualization",
+            "R",
+            "Python",
+            "SQL"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "name": "Portfolio Pedro C. Del Campo",
+          "url": "https://pcdelcampon.github.io/portfolio/",
+          "inLanguage": ["en", "es"]
+        }
+      ]
+    }
+    </script>
 
     <!-- Design Resources -->
     <link rel="stylesheet" href="assets/css/tailwind.min.css">
@@ -27,7 +70,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="assets/css/theme.css">
     <script>
         (function () {
@@ -55,56 +99,53 @@
         class="fixed top-0 left-0 right-0 w-full z-50 glass-panel h-16 flex items-center bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <div class="flex items-center justify-between w-full">
-                <div class="flex items-center relative group">
-                    <span title="Pedro C. · Data Science & Stats"
+                <a href="#hero" class="flex items-center relative group" aria-label="Pedro C. Home">
+                    <span title="Pedro C. · Data Science &amp; Stats"
                         class="text-xl font-bold font-mono tracking-tighter hover:text-brand-300 transition-colors">
                         &lt;PedroC/<span class="text-brand-500">DS</span><span
                             class="text-brand-secondary">&amp;</span><span class="text-brand-500">S</span>&gt;
                     </span>
                     <div
                         class="pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-3 w-14 sm:w-20 bg-slate-900/90 border border-slate-700 shadow-xl rounded-xl p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                        <img src="assets/img/PCDCN8bits.png" alt="PedroC retro avatar" class="w-full h-auto rounded-lg"
-                            width="80" height="80">
+                        <img src="assets/img/PCDCN8bits.webp" alt="PedroC retro avatar" class="w-full h-auto rounded-lg"
+                            width="80" height="80" decoding="async">
                     </div>
-                </div>
+                </a>
                 <div class="flex items-center gap-4">
                     <div id="nav-menu"
                         class="nav-menu-panel hidden flex-col gap-4 bg-slate-900/95 rounded-2xl p-4 shadow-2xl absolute right-4 top-20 w-48 md:w-auto md:shadow-none md:bg-transparent md:p-0 md:flex md:flex-row md:items-center md:gap-8 md:static md:rounded-none md:top-auto md:right-auto">
                         <div class="flex flex-col gap-3 md:flex-row md:items-baseline md:space-x-8 md:gap-0">
                             <a href="#hero"
                                 class="hover:text-brand-500 px-3 py-2 rounded-md text-sm font-medium transition-colors"
-                                data-i18n="nav_home">Inicio</a>
+                                data-i18n="nav_home">Home</a>
                             <a href="#about"
                                 class="hover:text-brand-500 px-3 py-2 rounded-md text-sm font-medium transition-colors"
-                                data-i18n="nav_about">Sobre Mí</a>
+                                data-i18n="nav_about">About Me</a>
                             <a href="#projects"
                                 class="hover:text-brand-500 px-3 py-2 rounded-md text-sm font-medium transition-colors"
-                                data-i18n="nav_projects">Portafolio</a>
-                            <!-- <a href="#viz-lab"
-                                class="hover:text-brand-500 px-3 py-2 rounded-md text-sm font-medium transition-colors"
-                                data-i18n="nav_viz">Viz Lab</a> -->
+                                data-i18n="nav_projects">Portfolio</a>
                             <a href="#contact"
                                 class="bg-brand-600 hover:bg-brand-500 text-white px-4 py-2 rounded-full text-sm font-medium transition-all transform hover:scale-105 shadow-md contact-btn"
-                                data-i18n="nav_contact">Contacto</a>
+                                data-i18n="nav_contact">Contact</a>
                         </div>
                     </div>
-                    <div class="lang-switch flex items-center gap-2 text-sm px-2 py-1 rounded-full border shadow-sm">
-                        <button id="btn-es"
-                            class="lang-btn flex items-center px-2 py-1 rounded-full shadow-sm transition-all hover:scale-105 hover:ring-2 hover:ring-cyan-400/60">
-                            <img src="https://flagcdn.com/w40/es.png" alt="Español" title="Español"
-                                class="w-6 h-6 rounded-full" width="24" height="24">
+                    <div class="lang-switch flex items-center gap-2 text-sm px-2 py-1 rounded-full border shadow-sm"
+                        role="group" aria-label="Language and theme controls">
+                        <button id="btn-es" type="button" aria-label="Cambiar a Español" title="Español"
+                            class="lang-btn lang-code-btn flex items-center justify-center rounded-full font-mono text-xs font-bold transition-all">
+                            ES
                         </button>
-                        <button id="btn-en"
-                            class="lang-btn flex items-center px-2 py-1 rounded-full shadow-sm transition-all hover:scale-105 hover:ring-2 hover:ring-cyan-400/60">
-                            <img src="https://flagcdn.com/w40/gb.png" alt="English" title="English"
-                                class="w-6 h-6 rounded-full" width="24" height="24">
+                        <button id="btn-en" type="button" aria-label="Switch to English" title="English"
+                            class="lang-btn lang-code-btn flex items-center justify-center rounded-full font-mono text-xs font-bold transition-all">
+                            EN
                         </button>
-                        <button id="theme-toggle" aria-label="Toggle Dark Mode"
+                        <button id="theme-toggle" type="button" aria-label="Toggle Dark Mode"
                             class="lang-btn theme-btn flex items-center justify-center w-9 h-9 rounded-full shadow-sm transition-all hover:scale-105 hover:ring-2 hover:ring-cyan-400/60">
                             <i class="fa-solid fa-moon"></i>
                         </button>
                     </div>
-                    <button id="nav-toggle" aria-label="Open Mobile Menu"
+                    <button id="nav-toggle" type="button" aria-label="Open Mobile Menu" aria-expanded="false"
+                        aria-controls="nav-menu"
                         class="md:hidden flex items-center justify-center w-12 h-12 rounded-full bg-brand-600 text-white shadow-xl border border-brand-500 hover:bg-brand-500 hover:scale-105 hover:ring-2 hover:ring-white/60 transition focus:outline-none focus:ring-2 focus:ring-white/70">
                         <i class="fa-solid fa-bars text-2xl drop-shadow"></i>
                     </button>
@@ -116,26 +157,23 @@
     <!-- Hero Section -->
     <section id="hero"
         class="relative min-h-[80vh] md:min-h-screen flex items-start md:items-center overflow-hidden pt-24 md:pt-28 pb-16 md:pb-20">
-        <canvas id="hero-canvas"></canvas>
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
         <div class="max-w-6xl mx-auto px-6 lg:px-8 w-full relative z-10 grid md:grid-cols-12 gap-8 items-center">
             <div class="md:col-span-7 space-y-6">
                 <div class="text-brand-500 font-mono text-sm font-bold tracking-widest uppercase"
                     data-i18n="hero_greeting">HELLO, I'M PEDRO</div>
                 <h1 class="text-4xl md:text-6xl font-bold leading-tight tracking-tight">
-                    <span class="gradient-text block" data-i18n="hero_title_1">Data Scientist & Statistician</span>
+                    <span class="gradient-text block" data-i18n="hero_title_1">Data Scientist &amp; Statistician</span>
                 </h1>
                 <p class="max-w-2xl text-lg md:text-xl text-slate-300" data-i18n="hero_subtitle">
-                    Data Worker who transforms complex data into clear, actionable insights through visualization,
-                    modeling, and
-                    evidence-based storytelling. I am passionate about using data to understand people, systems, and
-                    real-world
-                    challenges. My goal is to make insights accessible, meaningful, and useful for better
-                    decision-making.
+                    Data Scientist and Statistician who transforms complex data into clear, actionable insights through
+                    visualization, modeling, and evidence-based storytelling. I help organizations understand people,
+                    systems, and real-world challenges to make better decisions.
                 </p>
                 <div class="flex flex-wrap gap-3">
                     <a href="#projects"
                         class="inline-flex items-center justify-center px-7 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all btn-hero"
-                        data-i18n="btn_case_studies">View projects</a>
+                        data-i18n="btn_case_studies">View portfolio</a>
                     <a href="https://www.linkedin.com/in/pcdelcampon" target="_blank" rel="noopener noreferrer"
                         class="btn-outline btn-linkedin inline-flex items-center justify-center px-7 py-3 rounded-full border-2 text-white font-semibold gap-2 hover:bg-cyan-300/10 transition-all"
                         data-i18n="btn_linkedin"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
@@ -158,81 +196,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
                 <div>
-                    <h3 class="text-2xl font-bold text-white mb-4" data-i18n="about_stack">Skills</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-slate-300">
-                        <div>
-                            <div class="text-sm font-semibold text-slate-200 mb-2">Business & Metrics</div>
-                            <ul class="space-y-1 font-mono text-sm text-slate-400">
-                                <li class="flex items-center gap-2"><i
-                                        class="fa-solid fa-clipboard-check text-teal-300"></i> <span
-                                        data-i18n="skill_biz_interp">Business Problem Interpretation, Metric
-                                        Design</span></li>
-                                <li class="flex items-center gap-2"><i class="fa-solid fa-vials text-amber-300"></i>
-                                    <span data-i18n="skill_survey_impact">Survey Design, Program Impact
-                                        Evaluation</span>
-                                </li>
-                            </ul>
-                            <div class="text-sm font-semibold text-slate-200 mt-3 mb-2">ML / Modeling</div>
-                            <ul class="space-y-1 font-mono text-sm text-slate-400">
-                                <li class="flex items-center gap-2"><i class="fa-solid fa-brain text-purple-400"></i>
-                                    <span data-i18n="skill_ml">Predictive Modeling, Machine Learning, Generative
-                                        AI</span>
-                                </li>
-                                <li class="flex items-center gap-2"><i
-                                        class="fa-solid fa-diagram-project text-blue-300"></i> <span
-                                        data-i18n="skill_multivariate">Multivariate Statistical Methods</span></li>
-                            </ul>
-                            <div class="text-sm font-semibold text-slate-200 mt-3 mb-2">Languages</div>
-                            <ul class="space-y-1 font-mono text-sm text-slate-400">
-                                <li class="flex items-center gap-2"><i class="fa-brands fa-python text-yellow-400"></i>
-                                    <span data-i18n="skill_langs">Python, R, SQL, C, C++</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <div class="text-sm font-semibold text-slate-200 mb-2">Data & Ops</div>
-                            <ul class="space-y-1 font-mono text-sm text-slate-400">
-                                <li class="flex items-center gap-2"><i class="fa-solid fa-gears text-cyan-300"></i>
-                                    <span data-i18n="skill_data_ops">Data Pipelines, Automated Reporting</span>
-                                </li>
-                                <li class="flex items-center gap-2"><i class="fa-brands fa-docker text-blue-500"></i>
-                                    <span data-i18n="skill_cloud">Azure, AWS, Docker</span>
-                                </li>
-                                <li class="flex items-center gap-2"><i class="fa-solid fa-database text-green-400"></i>
-                                    <span data-i18n="skill_spss">SPSS, SAS, Stata</span>
-                                </li>
-                            </ul>
-                            <div class="text-sm font-semibold text-slate-200 mt-3 mb-2">Visualization & Geo</div>
-                            <ul class="space-y-1 font-mono text-sm text-slate-400">
-                                <li class="flex items-center gap-2"><i
-                                        class="fa-solid fa-chart-line text-orange-400"></i> <span
-                                        data-i18n="skill_story_viz">Analytical Storytelling, Data Visualization</span>
-                                </li>
-                                <li class="flex items-center gap-2"><i class="fa-solid fa-chart-pie text-pink-300"></i>
-                                    <span data-i18n="skill_bi">Power BI, Google Data Studio</span>
-                                </li>
-                                <li class="flex items-center gap-2"><i
-                                        class="fa-solid fa-location-crosshairs text-emerald-300"></i> <span
-                                        data-i18n="skill_geo">QGIS, ArcGIS</span></li>
-                            </ul>
-                            <div class="text-sm font-semibold text-slate-200 mt-3 mb-2">Tools</div>
-                            <ul class="space-y-1 font-mono text-sm text-slate-400">
-                                <li class="flex items-center gap-2"><i class="fa-solid fa-terminal text-slate-200"></i>
-                                    <span data-i18n="skill_tools_ide">VSCode, Positron, Colab, JupyterLab</span>
-                                </li>
-                                <li class="flex items-center gap-2"><i
-                                        class="fa-solid fa-file-lines text-slate-300"></i> <span
-                                        data-i18n="skill_tools_office">Microsoft Office, OpenOffice</span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div>
                     <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
-                        <span class="text-brand-500 font-mono text-2xl">01.</span> <span data-i18n="about_title">Sobre
-                            Mi</span>
+                        <span class="text-brand-500 font-mono text-2xl">01.</span> <span data-i18n="about_title">About
+                            Me</span>
                     </h2>
-                    <div class="text-slate-300">
+                    <div class="text-slate-300 leading-relaxed">
                         <p class="mb-4" data-i18n="about_p1">
                             Data Scientist and Statistician with 12+ years of experience leveraging large datasets to
                             generate clear, actionable insights that support strategic decision-making.
@@ -245,6 +213,82 @@
                         </p>
                     </div>
                 </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-4" data-i18n="about_stack">Skills</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-slate-300">
+                        <div>
+                            <div class="text-sm font-semibold text-slate-200 mb-2" data-i18n="skill_cat_biz">Business
+                                &amp; Metrics</div>
+                            <ul class="space-y-1 font-mono text-sm text-slate-400">
+                                <li class="flex items-center gap-2"><i
+                                        class="fa-solid fa-clipboard-check text-teal-300"></i> <span
+                                        data-i18n="skill_biz_interp">Business Problem Interpretation, Metric
+                                        Design</span></li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-vials text-amber-300"></i>
+                                    <span data-i18n="skill_survey_impact">Survey Design, Program Impact
+                                        Evaluation</span>
+                                </li>
+                            </ul>
+                            <div class="text-sm font-semibold text-slate-200 mt-3 mb-2" data-i18n="skill_cat_ml">ML /
+                                Modeling</div>
+                            <ul class="space-y-1 font-mono text-sm text-slate-400">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-brain text-purple-400"></i>
+                                    <span data-i18n="skill_ml">Predictive Modeling, Machine Learning, Generative
+                                        AI</span>
+                                </li>
+                                <li class="flex items-center gap-2"><i
+                                        class="fa-solid fa-diagram-project text-blue-300"></i> <span
+                                        data-i18n="skill_multivariate">Multivariate Statistical Methods</span></li>
+                            </ul>
+                            <div class="text-sm font-semibold text-slate-200 mt-3 mb-2" data-i18n="skill_cat_langs">
+                                Languages</div>
+                            <ul class="space-y-1 font-mono text-sm text-slate-400">
+                                <li class="flex items-center gap-2"><i class="fa-brands fa-python text-yellow-400"></i>
+                                    <span data-i18n="skill_langs">Python, R, SQL, C, C++</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-slate-200 mb-2" data-i18n="skill_cat_ops">Data &amp;
+                                Ops</div>
+                            <ul class="space-y-1 font-mono text-sm text-slate-400">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-gears text-cyan-300"></i>
+                                    <span data-i18n="skill_data_ops">Data Pipelines, Automated Reporting</span>
+                                </li>
+                                <li class="flex items-center gap-2"><i class="fa-brands fa-docker text-blue-500"></i>
+                                    <span data-i18n="skill_cloud">Azure, AWS, Docker</span>
+                                </li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-database text-green-400"></i>
+                                    <span data-i18n="skill_spss">SPSS, SAS, Stata</span>
+                                </li>
+                            </ul>
+                            <div class="text-sm font-semibold text-slate-200 mt-3 mb-2" data-i18n="skill_cat_viz">
+                                Visualization &amp; Geo</div>
+                            <ul class="space-y-1 font-mono text-sm text-slate-400">
+                                <li class="flex items-center gap-2"><i
+                                        class="fa-solid fa-chart-line text-orange-400"></i> <span
+                                        data-i18n="skill_story_viz">Analytical Storytelling, Data Visualization</span>
+                                </li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-chart-pie text-pink-300"></i>
+                                    <span data-i18n="skill_bi">Power BI, Google Data Studio</span>
+                                </li>
+                                <li class="flex items-center gap-2"><i
+                                        class="fa-solid fa-location-crosshairs text-emerald-300"></i> <span
+                                        data-i18n="skill_geo">QGIS, ArcGIS</span></li>
+                            </ul>
+                            <div class="text-sm font-semibold text-slate-200 mt-3 mb-2" data-i18n="skill_cat_tools">
+                                Tools</div>
+                            <ul class="space-y-1 font-mono text-sm text-slate-400">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-terminal text-slate-200"></i>
+                                    <span data-i18n="skill_tools_ide">VSCode, Positron, Colab, JupyterLab</span>
+                                </li>
+                                <li class="flex items-center gap-2"><i
+                                        class="fa-solid fa-file-lines text-slate-300"></i> <span
+                                        data-i18n="skill_tools_office">Microsoft Office, OpenOffice</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="w-full flex justify-center mt-12 z-20">
@@ -254,6 +298,7 @@
             </a>
         </div>
     </section>
+
     <!-- Projects Section -->
     <section id="projects" class="py-20 bg-slate-900/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -261,156 +306,151 @@
                 <span class="text-brand-500 font-mono text-2xl">02.</span> <span
                     data-i18n="projects_title">Portfolio</span>
             </h2>
-            <div class="relative">
-                <div class="overflow-x-auto pb-4 -mx-4 px-4 lg:mx-0 lg:px-0">
-                    <div class="flex gap-6 min-w-full">
+            <div class="projects-grid">
 
-                        <!-- Project Card 1: Anuario -->
-                        <div class="w-[320px] sm:w-[360px] glass-panel rounded-2xl overflow-hidden card
-                          hover:-translate-y-2 transition duration-300 flex-shrink-0">
-                            <a href="projects/anuario-movilidad.html"
-                                class="h-44 bg-slate-800 flex items-center justify-center overflow-hidden block">
-                                <img src="assets/img/Bogota_trafic_Accidents.webp" alt="Bogota Road Safety preview"
-                                    class="w-full h-full object-cover" width="360" height="176" loading="lazy">
-                            </a>
-                            <div class="p-5 space-y-3">
-                                <div class="flex items-start justify-between gap-2">
-                                    <h3 class="text-lg font-bold text-white" data-i18n="proj_2_title">Data Science &
-                                        Viz: Bogotá Road Casualty Yearbook (2017–2022)</h3>
-                                </div>
-                                <p class="card-desc text-sm" data-i18n="proj_2_desc">
-                                    Designed indicators and ggplot2 visuals for Bogotá’s 2017–2022 road casualty
-                                    yearbooks, enabling Vision Zero actions.
-                                </p>
-                                <div class="card-tags flex flex-wrap gap-2 text-xs font-mono text-white">
-                                    <span class="bg-purple-900/50 px-2 py-1 rounded">Road Safety</span>
-                                    <span class="bg-purple-900/50 px-2 py-1 rounded">Data Analysis</span>
-                                    <span class="bg-purple-900/50 px-2 py-1 rounded">Public Health</span>
-                                    <span class="bg-purple-900/50 px-2 py-1 rounded">Policy</span>
-                                    <span class="bg-purple-900/50 px-2 py-1 rounded">R</span>
-                                    <span class="bg-purple-900/50 px-2 py-1 rounded">ggplot2</span>
-                                </div>
-                                <div class="flex gap-3">
-                                    <a href="projects/anuario-movilidad.html" class="btn-project"
-                                        data-i18n="btn_view_project">View Project</a>
-                                </div>
-                            </div>
+                <!-- Project Card 1: Anuario -->
+                <article
+                    class="glass-panel rounded-2xl overflow-hidden card project-card hover:-translate-y-2 transition duration-300">
+                    <a href="projects/anuario-movilidad.html"
+                        class="h-44 bg-slate-800 flex items-center justify-center overflow-hidden block">
+                        <img src="assets/img/Bogota_trafic_Accidents.webp" alt="Bogotá Road Casualty Yearbook preview"
+                            class="w-full h-full object-cover" width="2752" height="1536" loading="lazy"
+                            decoding="async">
+                    </a>
+                    <div class="p-5 space-y-3 project-card-body">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="text-lg font-bold text-white" data-i18n="proj_2_title">Data Science &amp; Viz:
+                                Bogotá Road Casualty Yearbook (2017–2022)</h3>
                         </div>
-
-                        <!-- Project Card 2: ClusterCarac -->
-                        <div class="w-[320px] sm:w-[360px] glass-panel rounded-2xl overflow-hidden card
-                          hover:-translate-y-2 transition duration-300 flex-shrink-0">
-                            <a href="projects/cluster-carac.html"
-                                class="h-44 bg-slate-800 flex items-center justify-center overflow-hidden block">
-                                <img src="assets/img/ClusterCarac_IA001.webp" alt="ClusterCarac preview"
-                                    class="w-full h-full object-cover" width="360" height="176" loading="lazy">
-                            </a>
-                            <div class="p-5 space-y-3">
-                                <div class="flex items-start justify-between gap-2">
-                                    <h3 class="text-lg font-bold text-white" data-i18n="proj_cluster_title">
-                                        ClusterCarac: Clusters &amp; Classifications</h3>
-                                </div>
-                                <p class="card-desc text-sm" data-i18n="proj_cluster_desc">
-                                    R package that surfaces what defines each cluster or category; retro-inspired
-                                    characterization preview.
-                                </p>
-                                <div class="card-tags flex flex-wrap gap-2 text-xs font-mono text-white">
-                                    <span class="bg-brand-900/50 px-2 py-1 rounded">Social studies</span>
-                                    <span class="bg-brand-900/50 px-2 py-1 rounded">Market research</span>
-                                    <span class="bg-brand-900/50 px-2 py-1 rounded">R</span>
-                                    <span class="bg-brand-900/50 px-2 py-1 rounded">FactoClass</span>
-                                    <span class="bg-brand-900/50 px-2 py-1 rounded">EDA</span>
-                                    <span class="bg-brand-900/50 px-2 py-1 rounded">Characterization</span>
-                                </div>
-                                <div class="flex gap-3">
-                                    <a href="projects/cluster-carac.html" class="btn-project"
-                                        data-i18n="btn_view_project">View Project</a>
-                                </div>
-                            </div>
+                        <p class="card-desc text-sm" data-i18n="proj_2_desc">
+                            Designed indicators and ggplot2 visuals for Bogotá’s 2017–2022 road casualty yearbooks,
+                            enabling Vision Zero actions.
+                        </p>
+                        <div class="card-tags flex flex-wrap gap-2 text-xs font-mono">
+                            <span class="card-tag" data-i18n="tag_road_safety">Road Safety</span>
+                            <span class="card-tag" data-i18n="tag_data_analysis">Data Analysis</span>
+                            <span class="card-tag" data-i18n="tag_public_health">Public Health</span>
+                            <span class="card-tag" data-i18n="tag_policy">Policy</span>
+                            <span class="card-tag">R</span>
+                            <span class="card-tag">ggplot2</span>
                         </div>
-
-                        <!-- Project Card 3: FactoClass -->
-                        <div class="w-[320px] sm:w-[360px] glass-panel rounded-2xl overflow-hidden card
-                          hover:-translate-y-2 transition duration-300 flex-shrink-0">
-                            <a href="projects/factoclass.html"
-                                class="h-44 bg-slate-800 flex items-center justify-center overflow-hidden block">
-                                <img src="assets/img/FactoClass_template.webp" alt="FactoClass preview"
-                                    class="w-full h-full object-cover" width="360" height="176" loading="lazy">
-                            </a>
-                            <div class="p-5 space-y-3">
-                                <div class="flex items-start justify-between gap-2">
-                                    <h3 class="text-lg font-bold text-white" data-i18n="proj_factoclass_title">
-                                        FactoClass: letting data reveal their own structure</h3>
-                                </div>
-                                <p class="card-desc text-sm" data-i18n="proj_factoclass_desc">
-                                    Early Statistics work: factorial + clustering pipeline (Ward/K-means) inspired by
-                                    Lebart,
-                                    guided by Campo Elías Pardo.
-                                </p>
-                                <div class="card-tags flex flex-wrap gap-2 text-xs font-mono text-white">
-                                    <span class="bg-emerald-900/60 px-2 py-1 rounded">Statistics</span>
-                                    <span class="bg-emerald-900/60 px-2 py-1 rounded">DataScience</span>
-                                    <span class="bg-emerald-900/60 px-2 py-1 rounded">Multivariate Analysis</span>
-                                    <span class="bg-emerald-900/60 px-2 py-1 rounded">Clustering</span>
-                                    <span class="bg-emerald-900/60 px-2 py-1 rounded">RStats</span>
-                                    <span class="bg-emerald-900/60 px-2 py-1 rounded">Applied Statistics</span>
-                                </div>
-                                <div class="flex gap-3">
-                                    <a href="projects/factoclass.html" class="btn-project"
-                                        data-i18n="btn_view_project">View Project</a>
-                                </div>
-                            </div>
+                        <div class="flex gap-3 project-card-footer">
+                            <a href="projects/anuario-movilidad.html" class="btn-project"
+                                data-i18n="btn_view_project">View Project</a>
                         </div>
                     </div>
-                </div>
+                </article>
+
+                <!-- Project Card 2: ClusterCarac -->
+                <article
+                    class="glass-panel rounded-2xl overflow-hidden card project-card hover:-translate-y-2 transition duration-300">
+                    <a href="projects/cluster-carac.html"
+                        class="h-44 bg-slate-800 flex items-center justify-center overflow-hidden block">
+                        <img src="assets/img/ClusterCarac_IA001.webp" alt="ClusterCarac R package preview"
+                            class="w-full h-full object-cover" width="1376" height="768" loading="lazy"
+                            decoding="async">
+                    </a>
+                    <div class="p-5 space-y-3 project-card-body">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="text-lg font-bold text-white" data-i18n="proj_cluster_title">
+                                ClusterCarac: Uncover the unique profile of every data segment</h3>
+                        </div>
+                        <p class="card-desc text-sm" data-i18n="proj_cluster_desc">
+                            R package that surfaces what defines each cluster or category; retro-inspired
+                            characterization workflow.
+                        </p>
+                        <div class="card-tags flex flex-wrap gap-2 text-xs font-mono">
+                            <span class="card-tag" data-i18n="tag_social_studies">Social Studies</span>
+                            <span class="card-tag" data-i18n="tag_market_research">Market Research</span>
+                            <span class="card-tag">R</span>
+                            <span class="card-tag">FactoClass</span>
+                            <span class="card-tag">EDA</span>
+                            <span class="card-tag" data-i18n="tag_characterization">Characterization</span>
+                        </div>
+                        <div class="flex gap-3 project-card-footer">
+                            <a href="projects/cluster-carac.html" class="btn-project"
+                                data-i18n="btn_view_project">View Project</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project Card 3: FactoClass -->
+                <article
+                    class="glass-panel rounded-2xl overflow-hidden card project-card hover:-translate-y-2 transition duration-300">
+                    <a href="projects/factoclass.html"
+                        class="h-44 bg-slate-800 flex items-center justify-center overflow-hidden block">
+                        <img src="assets/img/FactoClass_template.webp" alt="FactoClass CRAN package preview"
+                            class="w-full h-full object-cover" width="2752" height="1536" loading="lazy"
+                            decoding="async">
+                    </a>
+                    <div class="p-5 space-y-3 project-card-body">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="text-lg font-bold text-white" data-i18n="proj_factoclass_title">
+                                FactoClass: letting data reveal their own structure</h3>
+                        </div>
+                        <p class="card-desc text-sm" data-i18n="proj_factoclass_desc">
+                            Early Statistics work: factorial + clustering pipeline (Ward/K-means) inspired by Lebart,
+                            guided by Campo Elías Pardo.
+                        </p>
+                        <div class="card-tags flex flex-wrap gap-2 text-xs font-mono">
+                            <span class="card-tag" data-i18n="tag_statistics">Statistics</span>
+                            <span class="card-tag">DataScience</span>
+                            <span class="card-tag" data-i18n="tag_multivariate">Multivariate Analysis</span>
+                            <span class="card-tag">Clustering</span>
+                            <span class="card-tag">RStats</span>
+                            <span class="card-tag" data-i18n="tag_applied_stats">Applied Statistics</span>
+                        </div>
+                        <div class="flex gap-3 project-card-footer">
+                            <a href="projects/factoclass.html" class="btn-project"
+                                data-i18n="btn_view_project">View Project</a>
+                        </div>
+                    </div>
+                </article>
             </div>
         </div>
         <div class="w-full flex justify-center mt-12 z-20">
-                <a href="#contact" aria-label="Scroll to contact"
-                    class="animate-bounce p-2 cursor-pointer text-slate-500 hover:text-brand-500 transition-colors">
-                    <i class="fa-solid fa-chevron-down text-xl"></i>
-                </a>
-            </div>
-    </section>
-
-    <!-- Viz Lab Section (commented out until visualizations are ready)
-    <section id="viz-lab" class="py-20 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <h2 class="text-3xl font-bold mb-6 flex items-center justify-center gap-3">
-                <span class="text-brand-500 font-mono text-2xl">03.</span> <span data-i18n="viz_title">Visualization
-                    Lab</span>
-            </h2>
-            <p class="text-slate-400 max-w-2xl mx-auto mb-12" data-i18n="viz_desc">Zona de experimentación donde el
-                código se encuentra con el arte. Gráficos interactivos generados con D3.js.</p>
-            <div
-                class="relative w-full h-80 glass-panel rounded-2xl border border-dashed border-slate-600 flex items-center justify-center">
-                <p class="text-slate-500 font-mono animate-pulse">&lt; Interactive_Simulation_Placeholder /&gt;</p>
-                
-            </div>
+            <a href="#contact" aria-label="Scroll to contact"
+                class="animate-bounce p-2 cursor-pointer text-slate-500 hover:text-brand-500 transition-colors">
+                <i class="fa-solid fa-chevron-down text-xl"></i>
+            </a>
         </div>
     </section>
-    -->
 
     <!-- Footer / Contact -->
-    <footer id="contact" class="py-20 border-t border-slate-800 text-center">
-        <h2 class="text-3xl md:text-4xl font-bold mb-6" data-i18n="footer_title">Ready to Collaborate?</h2>
-        <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-10" data-i18n="footer_desc">
-            I'm currently open for new opportunities in Data Science/Vis. Whether you have a question or just want to
-            say hi, I'll try my best to get back to you!
-        </p>
-        <div class="flex justify-center mb-12">
-            <a href="mailto:pcdelcampon@gmail.com"
-                class="inline-flex items-center justify-center px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition btn-hero"
-                data-i18n="footer_cta">Say Hello</a>
+    <footer id="contact" class="py-20 border-t border-slate-800 text-center px-4">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6" data-i18n="footer_title">Need insights from your data? Let’s
+                talk</h2>
+            <p class="text-lg md:text-xl text-slate-300 mb-10" data-i18n="footer_desc">
+                I’m open to new opportunities in Statistics, Machine Learning, Data Science, and Visualization. If you’d
+                like to ask something, or simply say hello, I’ll be happy to answer.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <a href="mailto:pcdelcampon@gmail.com"
+                    class="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition btn-hero">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span data-i18n="footer_cta">Say hello!</span>
+                </a>
+                <button id="copy-email-btn" type="button" data-email="pcdelcampon@gmail.com"
+                    class="btn-outline inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border-2 border-cyan-300 text-white font-semibold text-sm hover:bg-cyan-300/10 transition-all">
+                    <i class="fa-regular fa-copy"></i>
+                    <span data-i18n="footer_copy_email">Copy email</span>
+                </button>
+            </div>
+            <div class="flex justify-center gap-8 text-3xl text-slate-400">
+                <a href="https://www.linkedin.com/in/pcdelcampon" target="_blank" rel="noopener noreferrer"
+                    aria-label="LinkedIn" class="hover:text-white transition-colors"><i
+                        class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/pcdelcampon" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                    class="hover:text-white transition-colors"><i class="fa-brands fa-github"></i></a>
+            </div>
+            <div class="mt-10 font-mono text-sm text-slate-500">
+                &lt;PedroC/<span class="text-brand-500">DS</span><span
+                    class="text-brand-secondary">&amp;</span><span class="text-brand-500">S</span>&gt;
+            </div>
+            <div class="mt-2 text-sm text-slate-600 font-mono" data-i18n="footer_copy">© 2026 Pedro C. Del Campo · Data
+                Science &amp; Statistics</div>
         </div>
-        <div class="flex justify-center gap-8 text-3xl text-slate-400">
-            <a href="https://www.linkedin.com/in/pcdelcampon" target="_blank" rel="noopener noreferrer"
-                aria-label="LinkedIn" class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="https://github.com/pcdelcampon" target="_blank" rel="noopener noreferrer"
-                aria-label="GitHub" class="hover:text-white"><i class="fa-brands fa-github"></i></a>
-        </div>
-        <div class="mt-10 text-sm text-slate-600 font-mono" data-i18n="footer_copy">&copy; 2024 Pedro C. Del Campo.
-            Gracias a VibeCoding por hacer este portafolio posible.</div>
     </footer>
 
     <!-- JS Scripts -->

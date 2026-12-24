@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-pcdcn",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Static bilingual (ES/EN) Data Science & Statistics portfolio for Pedro C. Del Campo.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/css/tailwind.src.css -o ./assets/css/tailwind.min.css --minify",
+    "watch:css": "tailwindcss -i ./assets/css/tailwind.src.css -o ./assets/css/tailwind.min.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

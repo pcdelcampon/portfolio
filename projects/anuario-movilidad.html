@@ -4,7 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bogotá Road Casualty Yearbook | Portfolio</title>
+    <title data-title-en="Bogotá Road Casualty Yearbook (2017–2022) | Portfolio Pedro C."
+        data-title-es="Anuario de Siniestralidad Vial de Bogotá (2017–2022) | Portafolio Pedro C.">Bogotá Road Casualty
+        Yearbook | Portfolio</title>
+    <link rel="canonical" href="https://pcdelcampon.github.io/portfolio/projects/anuario-movilidad.html">
+    <meta name="description"
+        content="Indicator design, statistical validation, and ggplot2 data visualizations for Bogotá's Road Casualty Yearbooks (2017–2022) supporting the Vision Zero strategy.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Bogotá Road Casualty Yearbook (2017–2022) | Pedro C. Del Campo">
+    <meta property="og:description"
+        content="Co-led statistical analysis, indicator design, and R/ggplot2 visualization for Bogotá's Vision Zero road safety yearbooks (2017–2022).">
+    <meta property="og:image" content="https://pcdelcampon.github.io/portfolio/assets/img/Anuarios_movilidad.webp">
+    <meta property="og:url" content="https://pcdelcampon.github.io/portfolio/projects/anuario-movilidad.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bogotá Road Casualty Yearbook (2017–2022) | Pedro C. Del Campo">
+    <meta name="twitter:description"
+        content="Indicator design and R/ggplot2 data visualization for Bogotá's Vision Zero strategy (2017–2022).">
+    <meta name="twitter:image" content="https://pcdelcampon.github.io/portfolio/assets/img/Anuarios_movilidad.webp">
     <link rel="icon" type="image/png" href="../assets/img/PCDCN8bits.png?v=2">
     <link rel="shortcut icon" href="../assets/img/PCDCN8bits.png?v=2">
 
@@ -14,27 +30,28 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <link rel="stylesheet" href="../assets/css/theme.css">
     <link rel="stylesheet" href="../assets/css/project-layout.css">
     <script>
-            (function () {
-                var t = localStorage.getItem('theme');
-                var lang = localStorage.getItem('preferred_language');
-                if (t === 'light') {
-                    document.documentElement.classList.add('theme-light');
-                    window.__PREFERRED_THEME = 'light';
-                    document.addEventListener('DOMContentLoaded', function () {
-                        document.body.classList.add('theme-light');
-                    });
-                } else {
-                    window.__PREFERRED_THEME = 'dark';
-                }
-                if (lang) {
-                    window.__PREFERRED_LANG = lang;
-                }
-            })();
+        (function () {
+            var t = localStorage.getItem('theme');
+            var lang = localStorage.getItem('preferred_language');
+            if (t === 'light') {
+                document.documentElement.classList.add('theme-light');
+                window.__PREFERRED_THEME = 'light';
+                document.addEventListener('DOMContentLoaded', function () {
+                    document.body.classList.add('theme-light');
+                });
+            } else {
+                window.__PREFERRED_THEME = 'dark';
+            }
+            if (lang) {
+                window.__PREFERRED_LANG = lang;
+            }
+        })();
     </script>
 </head>
 
@@ -47,18 +64,17 @@
                 <i class="fa-solid fa-arrow-left"></i>
                 <span data-i18n="project_back">Back to portfolio</span>
             </a>
-            <div class="lang-switch flex items-center gap-2 text-sm px-2 py-1 rounded-full border shadow-sm">
-                <button id="btn-es"
-                    class="lang-btn flex items-center px-2 py-1 rounded-full shadow-sm transition-all hover:scale-105 hover:ring-2 hover:ring-cyan-400/60">
-                    <img src="https://flagcdn.com/w40/es.png" alt="Español" title="Español"
-                        class="w-6 h-6 rounded-full">
+            <div class="lang-switch flex items-center gap-2 text-sm px-2 py-1 rounded-full border shadow-sm"
+                role="group" aria-label="Language and theme controls">
+                <button id="btn-es" type="button" aria-label="Cambiar a Español" title="Español"
+                    class="lang-btn lang-code-btn flex items-center justify-center rounded-full font-mono text-xs font-bold transition-all">
+                    ES
                 </button>
-                <button id="btn-en"
-                    class="lang-btn flex items-center px-2 py-1 rounded-full shadow-sm transition-all hover:scale-105 hover:ring-2 hover:ring-cyan-400/60">
-                    <img src="https://flagcdn.com/w40/gb.png" alt="English" title="English"
-                        class="w-6 h-6 rounded-full">
+                <button id="btn-en" type="button" aria-label="Switch to English" title="English"
+                    class="lang-btn lang-code-btn flex items-center justify-center rounded-full font-mono text-xs font-bold transition-all">
+                    EN
                 </button>
-                <button id="theme-toggle" aria-label="Toggle Dark Mode"
+                <button id="theme-toggle" type="button" aria-label="Toggle Dark Mode"
                     class="lang-btn theme-btn flex items-center justify-center w-9 h-9 rounded-full shadow-sm transition-all hover:scale-105 hover:ring-2 hover:ring-cyan-400/60">
                     <i class="fa-solid fa-moon"></i>
                 </button>
@@ -72,8 +88,8 @@
                 <div class="project-path text-sm font-mono text-brand-secondary">projects/anuario-movilidad</div>
 
                 <div data-lang="en" class="space-y-3">
-                    <h1 class="project-title text-3xl md:text-4xl font-bold">Data Science & Visualization: Bogotá Road
-                        Casualty Yearbook (2017–2022)</h1>
+                    <h1 class="project-title text-3xl md:text-4xl font-bold">Data Science &amp; Visualization: Bogotá
+                        Road Casualty Yearbook (2017–2022)</h1>
                     <p class="project-desc text-lg leading-relaxed">
                         As a Data Scientist at the Bogotá District Secretariat of Mobility, I co-led the analysis,
                         indicator design, and visualization of road casualties for 2017–2022—turning raw crash data into
@@ -87,9 +103,38 @@
                     <p class="project-desc text-lg leading-relaxed">
                         Como Estadístico en la Secretaría Distrital de Movilidad de Bogotá, co-lideré el análisis,
                         diseño de indicadores y visualización de la siniestralidad vial 2017–2022, convirtiendo datos
-                        crudos
-                        en inteligencia accionable para la estrategia Vision Zero de la ciudad.
+                        crudos en inteligencia accionable para la estrategia Vision Zero de la ciudad.
                     </p>
+                </div>
+
+                <div data-lang="en" class="project-meta-strip">
+                    <div class="project-meta-item">
+                        <span class="project-meta-label">Period</span>
+                        <span class="project-meta-value">6 Annual Editions (2017–2022)</span>
+                    </div>
+                    <div class="project-meta-item">
+                        <span class="project-meta-label">Institution</span>
+                        <span class="project-meta-value">Bogotá Mobility Secretariat</span>
+                    </div>
+                    <div class="project-meta-item">
+                        <span class="project-meta-label">Core Stack</span>
+                        <span class="project-meta-value">R · ggplot2 · Vision Zero</span>
+                    </div>
+                </div>
+
+                <div data-lang="es" class="project-meta-strip hidden">
+                    <div class="project-meta-item">
+                        <span class="project-meta-label">Periodo</span>
+                        <span class="project-meta-value">6 ediciones anuales (2017–2022)</span>
+                    </div>
+                    <div class="project-meta-item">
+                        <span class="project-meta-label">Entidad</span>
+                        <span class="project-meta-value">Secretaría de Movilidad de Bogotá</span>
+                    </div>
+                    <div class="project-meta-item">
+                        <span class="project-meta-label">Stack principal</span>
+                        <span class="project-meta-value">R · ggplot2 · Vision Zero</span>
+                    </div>
                 </div>
 
                 <div data-lang="en" class="project-tags flex flex-wrap gap-2 text-xs font-mono text-brand-100">
@@ -125,38 +170,35 @@
                 </div>
             </div>
 
-            <div class="rounded-2xl overflow-hidden border border-slate-700 shadow-2xl bg-slate-900">
+            <div class="rounded-2xl overflow-hidden border border-slate-700 shadow-2xl bg-slate-900 project-figure">
                 <a href="https://observatorio.movilidadbogota.gov.co/publicaciones/anuarios" target="_blank"
                     rel="noopener noreferrer" class="block hover:opacity-95 transition">
-                    <img src="../assets/img/Anuarios_movilidad.png" alt="Road casualty yearbook visualization"
+                    <img src="../assets/img/Anuarios_movilidad.webp" alt="Road casualty yearbook visualization"
+                        width="2193" height="1889" decoding="async"
                         class="w-full h-full object-cover max-h-[32rem]">
                 </a>
             </div>
         </div>
 
         <div class="max-w-5xl mx-auto mt-12 space-y-10">
-            <article data-lang="en" class="glass-panel border border-slate-800 rounded-2xl p-8 shadow-2xl space-y-8">
+            <article data-lang="en"
+                class="glass-panel border border-slate-800 rounded-2xl p-8 shadow-2xl space-y-8 project-article">
                 <section class="space-y-3">
                     <h2 class="text-2xl font-bold text-white">The challenge: coherence and indicator generation</h2>
                     <p class="text-slate-300">Road casualty data is vast and heterogeneous. My first task was to ensure
                         quality and methodological coherence—validating and cleaning the accident database so every
-                        indicator
-                        would be statistically sound.</p>
+                        indicator would be statistically sound.</p>
                     <p class="text-slate-300">Beyond counting events, I designed and calculated key metrics (fatality
-                        rates,
-                        exposure-to-risk rates, and association indicators between involved parties) to surface complex
-                        risk
-                        patterns by road user (cyclists, motorcyclists, pedestrians) and their factors. These insights
-                        drove
-                        focused prevention strategies.</p>
+                        rates, exposure-to-risk rates, and association indicators between involved parties) to surface
+                        complex risk patterns by road user (cyclists, motorcyclists, pedestrians) and their factors.
+                        These insights drove focused prevention strategies.</p>
                 </section>
 
                 <section class="space-y-3">
                     <h3 class="text-xl font-semibold text-white">R and ggplot2: the visual narrative</h3>
                     <p class="text-slate-300">The yearbook is a communication tool. Leveraging R and ggplot2, I designed
-                        and
-                        generated the visualizations that told a clear, rigorous story—highlighting mortality trends and
-                        high-risk areas so authorities and citizens could understand where and why lives were being
+                        and generated the visualizations that told a clear, rigorous story—highlighting mortality trends
+                        and high-risk areas so authorities and citizens could understand where and why lives were being
                         lost.</p>
                 </section>
 
@@ -164,15 +206,15 @@
                     <h3 class="text-xl font-semibold text-white">Impact and legacy</h3>
                     <p class="text-slate-300">The indicators and visuals became central evidence for planning and
                         prioritizing road safety interventions in Bogotá. This work showed how advanced analytics
-                        supports
-                        Vision Zero and set a precedent for how the city tackles safety.</p>
+                        supports Vision Zero and set a precedent for how the city tackles safety.</p>
                 </section>
 
                 <section id="publications" class="space-y-3">
                     <h3 class="text-xl font-semibold text-white">Official publications</h3>
                     <p class="text-slate-300">
                         <a href="https://observatorio.movilidadbogota.gov.co/publicaciones/anuarios" target="_blank"
-                            rel="noopener noreferrer" class="text-brand-300 hover:text-brand-500 underline decoration-dotted">
+                            rel="noopener noreferrer"
+                            class="text-brand-300 hover:text-brand-500 underline decoration-dotted">
                             Road Casualty Yearbooks | Bogotá Mobility Observatory (OMB)
                         </a>
                     </p>
@@ -180,52 +222,60 @@
             </article>
 
             <article data-lang="es"
-                class="glass-panel border border-slate-800 rounded-2xl p-8 shadow-2xl space-y-8 hidden">
+                class="glass-panel border border-slate-800 rounded-2xl p-8 shadow-2xl space-y-8 project-article hidden">
                 <section class="space-y-3">
                     <h2 class="text-2xl font-bold text-white">El reto: coherencia y construcción de indicadores</h2>
                     <p class="text-slate-300">La siniestralidad vial es amplia y heterogénea. Mi primera tarea fue
-                        asegurar
-                        la calidad y coherencia metodológica: validar y depurar la base de accidentes para que cada
-                        indicador fuera estadísticamente sólido.</p>
+                        asegurar la calidad y coherencia metodológica: validar y depurar la base de accidentes para que
+                        cada indicador fuera estadísticamente sólido.</p>
                     <p class="text-slate-300">Más allá de contar eventos, diseñé y calculé métricas clave (tasas de
                         fatalidad, tasas de exposición al riesgo e indicadores de asociación entre actores involucrados)
-                        para
-                        revelar patrones complejos por usuario vial (ciclistas, motociclistas, peatones) y sus factores.
-                        Estos
-                        hallazgos impulsaron estrategias de prevención más focalizadas.</p>
+                        para revelar patrones complejos por usuario vial (ciclistas, motociclistas, peatones) y sus
+                        factores. Estos hallazgos impulsaron estrategias de prevención más focalizadas.</p>
                 </section>
 
                 <section class="space-y-3">
                     <h3 class="text-xl font-semibold text-white">R y ggplot2: la narrativa visual</h3>
                     <p class="text-slate-300">El anuario es una herramienta de comunicación. Con R y ggplot2 diseñé y
-                        generé
-                        las visualizaciones que contaron una historia clara y rigurosa—resaltando tendencias de
-                        mortalidad y
-                        zonas de mayor riesgo para que autoridades y ciudadanía entendieran dónde y por qué se pierden
-                        vidas.
-                    </p>
+                        generé las visualizaciones que contaron una historia clara y rigurosa—resaltando tendencias de
+                        mortalidad y zonas de mayor riesgo para que autoridades y ciudadanía entendieran dónde y por qué
+                        se pierden vidas.</p>
                 </section>
 
                 <section class="space-y-3">
                     <h3 class="text-xl font-semibold text-white">Impacto y legado</h3>
                     <p class="text-slate-300">Los indicadores y visualizaciones se convirtieron en evidencia central
-                        para
-                        la planeación y priorización de intervenciones de seguridad vial en Bogotá. Este trabajo mostró
-                        cómo
-                        la analítica avanzada respalda Vision Zero y marcó un precedente sobre cómo la ciudad aborda la
-                        seguridad.</p>
+                        para la planeación y priorización de intervenciones de seguridad vial en Bogotá. Este trabajo
+                        mostró cómo la analítica avanzada respalda Vision Zero y marcó un precedente sobre cómo la
+                        ciudad aborda la seguridad.</p>
                 </section>
 
                 <section id="publications-es" class="space-y-3">
                     <h3 class="text-xl font-semibold text-white">Publicaciones oficiales</h3>
                     <p class="text-slate-300">
                         <a href="https://observatorio.movilidadbogota.gov.co/publicaciones/anuarios" target="_blank"
-                            rel="noopener noreferrer" class="text-brand-300 hover:text-brand-500 underline decoration-dotted">
+                            rel="noopener noreferrer"
+                            class="text-brand-300 hover:text-brand-500 underline decoration-dotted">
                             Anuarios de Siniestralidad Vial | Observatorio de Movilidad de Bogotá (OMB)
                         </a>
                     </p>
                 </section>
             </article>
+
+            <!-- Case study footer navigation & CTA -->
+            <nav class="project-pager glass-panel rounded-2xl p-6" aria-label="Project navigation">
+                <a href="factoclass.html" class="project-pager-link">
+                    <span class="project-meta-label" data-i18n="project_prev">Previous project</span>
+                    <span class="font-semibold text-brand-300">&larr; FactoClass</span>
+                </a>
+                <a href="../index.html#contact" class="btn-hero px-6 py-2.5 rounded-full text-sm font-semibold shadow-md">
+                    <span data-i18n="project_discuss_cta">Discuss a similar project</span>
+                </a>
+                <a href="cluster-carac.html" class="project-pager-link project-pager-next">
+                    <span class="project-meta-label" data-i18n="project_next">Next project</span>
+                    <span class="font-semibold text-brand-300">ClusterCarac &rarr;</span>
+                </a>
+            </nav>
         </div>
     </main>
 

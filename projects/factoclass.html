@@ -4,7 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FactoClass | Portfolio</title>
+    <title data-title-en="FactoClass | Portfolio Pedro C." data-title-es="FactoClass | Portafolio Pedro C.">FactoClass |
+        Portfolio</title>
+    <link rel="canonical" href="https://pcdelcampon.github.io/portfolio/projects/factoclass.html">
+    <meta name="description"
+        content="FactoClass is a CRAN R package combining factorial analysis with Ward hierarchical and K-means clustering to explore complex multivariate data tables.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="FactoClass: Letting data reveal their own structure">
+    <meta property="og:description"
+        content="CRAN R package combining factorial methods and clustering (Ward + K-means) developed at Universidad Nacional de Colombia.">
+    <meta property="og:image" content="https://pcdelcampon.github.io/portfolio/assets/img/FactoClass_EN.webp">
+    <meta property="og:url" content="https://pcdelcampon.github.io/portfolio/projects/factoclass.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FactoClass | Multivariate Analysis &amp; Clustering in R">
+    <meta name="twitter:description"
+        content="Combining factorial methods and clustering (Ward + K-means) to uncover structure in multivariate data tables.">
+    <meta name="twitter:image" content="https://pcdelcampon.github.io/portfolio/assets/img/FactoClass_EN.webp">
     <link rel="icon" type="image/png" href="../assets/img/PCDCN8bits.png?v=2">
     <link rel="shortcut icon" href="../assets/img/PCDCN8bits.png?v=2">
 
@@ -14,7 +29,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="../assets/css/theme.css">
     <link rel="stylesheet" href="../assets/css/project-layout.css">
     <script>
@@ -46,16 +62,17 @@
                 <i class="fa-solid fa-arrow-left"></i>
                 <span data-i18n="project_back">Back to portfolio</span>
             </a>
-            <div class="lang-switch flex items-center gap-2 text-sm px-2 py-1 rounded-full border shadow-sm">
-                <button id="btn-es" class="lang-btn flex items-center px-2 py-1 rounded-full shadow-sm transition-all hover:scale-105 hover:ring-2 hover:ring-cyan-400/60">
-                    <img src="https://flagcdn.com/w40/es.png" alt="Español" title="Español"
-                        class="w-6 h-6 rounded-full">
+            <div class="lang-switch flex items-center gap-2 text-sm px-2 py-1 rounded-full border shadow-sm"
+                role="group" aria-label="Language and theme controls">
+                <button id="btn-es" type="button" aria-label="Cambiar a Español" title="Español"
+                    class="lang-btn lang-code-btn flex items-center justify-center rounded-full font-mono text-xs font-bold transition-all">
+                    ES
                 </button>
-                <button id="btn-en" class="lang-btn flex items-center px-2 py-1 rounded-full shadow-sm transition-all hover:scale-105 hover:ring-2 hover:ring-cyan-400/60">
-                    <img src="https://flagcdn.com/w40/gb.png" alt="English" title="English"
-                        class="w-6 h-6 rounded-full">
+                <button id="btn-en" type="button" aria-label="Switch to English" title="English"
+                    class="lang-btn lang-code-btn flex items-center justify-center rounded-full font-mono text-xs font-bold transition-all">
+                    EN
                 </button>
-                <button id="theme-toggle" aria-label="Toggle Dark Mode"
+                <button id="theme-toggle" type="button" aria-label="Toggle Dark Mode"
                     class="lang-btn theme-btn flex items-center justify-center w-9 h-9 rounded-full shadow-sm transition-all hover:scale-105 hover:ring-2 hover:ring-cyan-400/60">
                     <i class="fa-solid fa-moon"></i>
                 </button>
@@ -72,9 +89,9 @@
                     <h1 class="project-title text-3xl md:text-4xl font-bold">FactoClass: letting data reveal their own
                         structure</h1>
                     <p class="project-desc text-lg leading-relaxed">
-                        FactoClass was part of my early work as a Statistics student at the Universidad Nacional de Colombia,
-                        developed under the guidance of Campo Elías Pardo and inspired by Lebart et al.’s methodology. It
-                        reflects how deeply exploring data structure enables meaningful clusters.
+                        FactoClass was part of my early work as a Statistics student at the Universidad Nacional de
+                        Colombia, developed under the guidance of Campo Elías Pardo and inspired by Lebart et al.’s
+                        methodology. It reflects how deeply exploring data structure enables meaningful clusters.
                     </p>
                 </div>
 
@@ -82,11 +99,41 @@
                     <h1 class="project-title text-3xl md:text-4xl font-bold">FactoClass: dejar que los datos revelen su
                         propia estructura</h1>
                     <p class="project-desc text-lg leading-relaxed">
-                        FactoClass hizo parte de mi trabajo temprano como estudiante de Estadística en la Universidad Nacional
-                        de Colombia, desarrollado bajo la guía de Campo Elías Pardo e inspirado en la metodología de Lebart y
-                        colegas. Refleja cómo explorar a fondo la estructura de los datos permite construir clusters con
-                        sentido.
+                        FactoClass hizo parte de mi trabajo temprano como estudiante de Estadística en la Universidad
+                        Nacional de Colombia, desarrollado bajo la guía de Campo Elías Pardo e inspirado en la
+                        metodología de Lebart y colegas. Refleja cómo explorar a fondo la estructura de los datos
+                        permite construir clusters con sentido.
                     </p>
+                </div>
+
+                <div data-lang="en" class="project-meta-strip">
+                    <div class="project-meta-item">
+                        <span class="project-meta-label">Distribution</span>
+                        <span class="project-meta-value">Published on CRAN</span>
+                    </div>
+                    <div class="project-meta-item">
+                        <span class="project-meta-label">Institution</span>
+                        <span class="project-meta-value">Universidad Nacional de Colombia</span>
+                    </div>
+                    <div class="project-meta-item">
+                        <span class="project-meta-label">Pipeline</span>
+                        <span class="project-meta-value">Factorial + Ward + K-means</span>
+                    </div>
+                </div>
+
+                <div data-lang="es" class="project-meta-strip hidden">
+                    <div class="project-meta-item">
+                        <span class="project-meta-label">Distribución</span>
+                        <span class="project-meta-value">Publicado en CRAN</span>
+                    </div>
+                    <div class="project-meta-item">
+                        <span class="project-meta-label">Institución</span>
+                        <span class="project-meta-value">Universidad Nacional de Colombia</span>
+                    </div>
+                    <div class="project-meta-item">
+                        <span class="project-meta-label">Metodología</span>
+                        <span class="project-meta-value">Factorial + Ward + K-means</span>
+                    </div>
                 </div>
 
                 <div data-lang="en" class="project-tags flex flex-wrap gap-2 text-xs font-mono text-brand-100">
@@ -108,7 +155,8 @@
                 </div>
 
                 <div class="flex flex-wrap gap-3">
-                    <a href="https://cran.r-project.org/web/packages/FactoClass/index.html" target="_blank" rel="noopener noreferrer"
+                    <a href="https://cran.r-project.org/web/packages/FactoClass/index.html" target="_blank"
+                        rel="noopener noreferrer"
                         class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-600 text-slate-200 hover:border-brand-500 hover:text-brand-500 transition-colors">
                         <i class="fa-solid fa-book"></i> <span data-i18n="btn_cran_ref">CRAN reference</span>
                     </a>
@@ -123,82 +171,87 @@
                 </div>
             </div>
 
-            <div class="rounded-2xl overflow-hidden border border-slate-700 shadow-2xl bg-slate-900">
-                <img data-lang="en" src="../assets/img/FactoClass_EN.jpeg" alt="FactoClass methodology flowchart (EN)"
-                    class="w-full h-full object-cover max-h-[32rem]">
-                <img data-lang="es" src="../assets/img/FactoClass_ES.jpeg" alt="Diagrama de metodología FactoClass (ES)"
-                    class="w-full h-full object-cover max-h-[32rem] hidden">
+            <div class="rounded-2xl overflow-hidden border border-slate-700 shadow-2xl bg-slate-900 project-figure">
+                <img id="factoclass-diagram" src="../assets/img/FactoClass_EN.webp"
+                    data-src-en="../assets/img/FactoClass_EN.webp" data-src-es="../assets/img/FactoClass_ES.webp"
+                    data-alt-en="FactoClass methodology flowchart (EN)"
+                    data-alt-es="Diagrama de metodología FactoClass (ES)" alt="FactoClass methodology flowchart (EN)"
+                    width="1400" height="928" decoding="async" class="w-full h-full object-cover max-h-[32rem]">
             </div>
         </div>
 
         <div class="max-w-5xl mx-auto mt-12 space-y-10">
             <article data-lang="en"
-                class="glass-panel border border-slate-800 rounded-2xl p-8 shadow-2xl space-y-8">
+                class="glass-panel border border-slate-800 rounded-2xl p-8 shadow-2xl space-y-8 project-article">
                 <section class="space-y-3">
                     <h2 class="text-2xl font-bold text-white">Exploration first</h2>
-                    <p class="text-slate-300">I’ve always believed that before classifying, we need to explore. FactoClass
-                        comes from that idea.</p>
+                    <p class="text-slate-300">I’ve always believed that before classifying, we need to explore.
+                        FactoClass comes from that idea.</p>
                     <p class="text-slate-300">This work is part of what I did while I was a Statistics student at the
-                        Universidad Nacional de Colombia. It was my first steps as a statistician and programmer, developed
-                        under the guidance of Campo Elías Pardo and inspired by Lebart and colleagues.</p>
+                        Universidad Nacional de Colombia. It was my first steps as a statistician and programmer,
+                        developed under the guidance of Campo Elías Pardo and inspired by Lebart and colleagues.</p>
                 </section>
 
                 <section class="space-y-3">
                     <h3 class="text-xl font-semibold text-white">Method: factorial + clustering</h3>
-                    <p class="text-slate-300">The package implements a strategy that combines factorial methods and cluster
-                        analysis to explore complex data tables. First, a factorial space organizes variability and reduces
-                        noise; then clustering follows—initial partitions, Ward hierarchical aggregation, and a final K-means
-                        consolidation—all within that shared space.</p>
+                    <p class="text-slate-300">The package implements a strategy that combines factorial methods and
+                        cluster analysis to explore complex data tables. First, a factorial space organizes variability
+                        and reduces noise; then clustering follows—initial partitions, Ward hierarchical aggregation,
+                        and a final K-means consolidation—all within that shared space.</p>
                 </section>
 
                 <section class="space-y-3">
                     <h3 class="text-xl font-semibold text-white">Applications</h3>
-                    <p class="text-slate-300">FactoClass is useful when the objective is exploratory rather than predictive,
-                        and when understanding internal structure comes before modeling. It fits complex multivariate tables
-                        (quantitative, categorical, or frequency) across <strong>social</strong>, <strong>demographic</strong>,
-                        <strong>territorial</strong>, or <strong>survey-based</strong> datasets. It helps identify meaningful
-                        groups while preserving interpretability, making it applicable to <strong>population profiling</strong>,
-                        <strong>market segmentation</strong>, <strong>behavioral analysis</strong>, <strong>academic research
-                            and teaching</strong> focused on multivariate exploration, and more.</p>
+                    <p class="text-slate-300">FactoClass is useful when the objective is exploratory rather than
+                        predictive, and when understanding internal structure comes before modeling. It fits complex
+                        multivariate tables (quantitative, categorical, or frequency) across <strong>social</strong>,
+                        <strong>demographic</strong>, <strong>territorial</strong>, or <strong>survey-based</strong>
+                        datasets. It helps identify meaningful groups while preserving interpretability, making it
+                        applicable to <strong>population profiling</strong>, <strong>market segmentation</strong>,
+                        <strong>behavioral analysis</strong>, <strong>academic research and teaching</strong> focused on
+                        multivariate exploration, and more.
+                    </p>
                 </section>
 
                 <section class="space-y-3">
                     <h3 class="text-xl font-semibold text-white">Why it matters</h3>
-                    <p class="text-slate-300">Looking back, this work reminds me that deeply understanding and exploring the
-                        nature of things is what allows us to classify them in a meaningful way.</p>
+                    <p class="text-slate-300">Looking back, this work reminds me that deeply understanding and exploring
+                        the nature of things is what allows us to classify them in a meaningful way.</p>
                 </section>
-
             </article>
 
             <article data-lang="es"
-                class="glass-panel border border-slate-800 rounded-2xl p-8 shadow-2xl space-y-8 hidden">
+                class="glass-panel border border-slate-800 rounded-2xl p-8 shadow-2xl space-y-8 project-article hidden">
                 <section class="space-y-3">
                     <h2 class="text-2xl font-bold text-white">Explorar primero</h2>
-                    <p class="text-slate-300">Siempre he creído que antes de clasificar hay que explorar. FactoClass nace
-                        de esa idea.</p>
-                    <p class="text-slate-300">Este trabajo hace parte de lo que hice como estudiante de Estadística en la
-                        Universidad Nacional de Colombia. Fueron mis primeros pasos como estadístico y programador, bajo la
-                        guía de Campo Elías Pardo e inspirado en la metodología de Lebart y sus colegas.</p>
+                    <p class="text-slate-300">Siempre he creído que antes de clasificar hay que explorar. FactoClass
+                        nace de esa idea.</p>
+                    <p class="text-slate-300">Este trabajo hace parte de lo que hice como estudiante de Estadística en
+                        la Universidad Nacional de Colombia. Fueron mis primeros pasos como estadístico y programador,
+                        bajo la guía de Campo Elías Pardo e inspirado en la metodología de Lebart y sus colegas.</p>
                 </section>
 
                 <section class="space-y-3">
                     <h3 class="text-xl font-semibold text-white">Método: factorial + clustering</h3>
-                    <p class="text-slate-300">El paquete implementa una estrategia que combina métodos factoriales y análisis
-                        de clusters para explorar tablas de datos complejas. Primero se construye un espacio factorial que
-                        organiza la variabilidad y reduce ruido; luego viene el clustering—particiones iniciales, agregación
-                        jerárquica de Ward y consolidación final con K-means—todo en ese mismo espacio.</p>
+                    <p class="text-slate-300">El paquete implementa una estrategia que combina métodos factoriales y
+                        análisis de clusters para explorar tablas de datos complejas. Primero se construye un espacio
+                        factorial que organiza la variabilidad y reduce ruido; luego viene el clustering—particiones
+                        iniciales, agregación jerárquica de Ward y consolidación final con K-means—todo en ese mismo
+                        espacio.</p>
                 </section>
 
                 <section class="space-y-3">
                     <h3 class="text-xl font-semibold text-white">Aplicaciones</h3>
-                    <p class="text-slate-300">FactoClass es especialmente útil cuando el objetivo es exploratorio más que
-                        predictivo, y donde comprender la estructura interna de los datos precede al modelado. Funciona bien
-                        con tablas multivariadas complejas—datos cuantitativos, categóricos o de frecuencias—en contextos
-                        <strong>sociales</strong>, <strong>demográficos</strong>, <strong>territoriales</strong> o de
-                        <strong>encuestas</strong>. Ayuda a identificar grupos con sentido sin perder interpretabilidad,
-                        aplicable a <strong>perfiles poblacionales</strong>, <strong>segmentación de mercado</strong>,
-                        <strong>análisis de comportamiento</strong>, <strong>investigación académica y enseñanza</strong> de
-                        métodos exploratorios multivariados, entre otros.</p>
+                    <p class="text-slate-300">FactoClass es especialmente útil cuando el objetivo es exploratorio más
+                        que predictivo, y donde comprender la estructura interna de los datos precede al modelado.
+                        Funciona bien con tablas multivariadas complejas—datos cuantitativos, categóricos o de
+                        frecuencias—en contextos <strong>sociales</strong>, <strong>demográficos</strong>,
+                        <strong>territoriales</strong> o de <strong>encuestas</strong>. Ayuda a identificar grupos con
+                        sentido sin perder interpretabilidad, aplicable a <strong>perfiles poblacionales</strong>,
+                        <strong>segmentación de mercado</strong>, <strong>análisis de comportamiento</strong>,
+                        <strong>investigación académica y enseñanza</strong> de métodos exploratorios multivariados,
+                        entre otros.
+                    </p>
                 </section>
 
                 <section class="space-y-3">
@@ -206,8 +259,23 @@
                     <p class="text-slate-300">Mirando atrás, este trabajo me recuerda que entender y explorar a fondo la
                         naturaleza de las cosas es lo que permite clasificarlas de manera significativa.</p>
                 </section>
-
             </article>
+
+            <!-- Case study footer navigation & CTA -->
+            <nav class="project-pager glass-panel rounded-2xl p-6" aria-label="Project navigation">
+                <a href="cluster-carac.html" class="project-pager-link">
+                    <span class="project-meta-label" data-i18n="project_prev">Previous project</span>
+                    <span class="font-semibold text-brand-300">&larr; ClusterCarac</span>
+                </a>
+                <a href="../index.html#contact" class="btn-hero px-6 py-2.5 rounded-full text-sm font-semibold shadow-md">
+                    <span data-i18n="project_discuss_cta">Discuss a similar project</span>
+                </a>
+                <a href="anuario-movilidad.html" class="project-pager-link project-pager-next">
+                    <span class="project-meta-label" data-i18n="project_next">Next project</span>
+                    <span class="font-semibold text-brand-300"><span data-lang="en">Bogotá Road Yearbook</span><span
+                            data-lang="es" class="hidden">Anuario Vial Bogotá</span> &rarr;</span>
+                </a>
+            </nav>
         </div>
     </main>
 
