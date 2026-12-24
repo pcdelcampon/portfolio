@@ -81,6 +81,14 @@ body.theme-light .project-article li {
     background: var(--panel);
 }
 
+.project-figure img {
+    width: 100%;
+    height: auto;
+    max-height: 36rem;
+    object-fit: contain;
+    display: block;
+}
+
 .project-code-block {
     overflow-x: auto;
     padding: 1rem 1.25rem;
